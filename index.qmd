@@ -5,3 +5,5 @@ title: "MacroTrilemma"
 ## Quarto
 
 Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+Welcome to my CSCI1377 capstone project! This project is a web application that allows users to explore the macroeconomic trilemma, also known as the impossible trinity. The trilemma states that it is impossible for a country to simultaneously maintain a fixed foreign exchange rate, free capital movement, and an independent monetary policy.
