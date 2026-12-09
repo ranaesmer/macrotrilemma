@@ -11,11 +11,14 @@ data = (await FileAttachment("data/turkey.csv").csv()).map(d => ({
   date: d3.utcParse("%Y-%m")(d.date),
   policy_rate: +d.policy_rate,
   inflation: +d.inflation,
-  usd_try: +d.usd_try
+  usd_try: +d.usd_try,
+  lira_loss: +d.lira_loss
 }))
 ```
 
-Since 2018, Turkey's currency, the lira, has lost most of its value, and prices have risen very quickly. Why did this happen? A big part of the answer is a simple idea from economics called the **trilemma**. This page explains the idea, then uses it to walk through what happened in Turkey. Along the way, you can explore the real data and try making the decisions yourself.
+Countries want several things from their economy at the same time, but some goals conflict. A simple idea from international economics, called the **trilemma**, describes one of the most important of these conflicts: among three goals every country wants, it can have only two.
+
+This page explains the trilemma step by step. First, it introduces the three goals and why they conflict. Then it walks through one real example in detail: Turkey, whose currency has lost most of its value since 2018. Finally, you can explore other examples to see how different countries have handled the trilemma.
 
 ## Three things every country wants
 
@@ -23,31 +26,29 @@ Since 2018, Turkey's currency, the lira, has lost most of its value, and prices 
 
 **2. Free movement of money.** People and businesses can move money in and out of the country freely: investing abroad, buying foreign currency, or bringing in money from overseas. This attracts investment and makes trade easier.
 
-**3. Control over interest rates.** A country's central bank can raise or lower interest rates to suit its own economy. It can lower rates to encourage borrowing and spending, or raise them to slow down rising prices. Economists call this an independent monetary policy.
+**3. Control over interest rates.** A country's central bank can raise or lower interest rates to suit its own economy. It can lower rates to encourage borrowing and spending, or raise them to slow down rising prices. Economists call this an *independent monetary policy*.
 
 ## The catch: you can only pick two
-
-The trilemma says a country **can't have all three at the same time**. It has to choose two and give up the third.
-
-Here's why. Imagine money can move freely, and your central bank cuts interest rates. Savers can now earn more by keeping their money in another country, so they move it out. As they sell your currency to buy foreign ones, your currency loses value. To stop this, you would have to raise rates again (giving up control over rates) or block money from leaving (giving up free movement). Otherwise, you accept a falling currency (giving up a stable exchange rate).
-
-*Click a side of the triangle to see which two goals a country keeps, and what it gives up.*
+Why? Because money goes where it earns the most. If money can move freely, people will move it to wherever interest rates pay more, and that movement changes the value of the currency. Click a side of the triangle to see how each choice deals with this.
 
 ```{ojs}
 triangle = {
   const corners = {
-    stable:  {x: 300, y: 80,  label: "Stable exchange rate",        lines: ["Stable", "exchange rate"],      dy: -48},
-    capital: {x: 120, y: 370, label: "Free movement of money",      lines: ["Free movement", "of money"],     dy: 32},
-    policy:  {x: 480, y: 370, label: "Control over interest rates", lines: ["Control over", "interest rates"], dy: 32}
+    stable: {x: 220, y: 78,  label: "Stable exchange rate",        lines: ["Stable", "exchange rate"],  dy: -44},
+    money:  {x: 62,  y: 340, label: "Free movement of money",      lines: ["Free movement", "of money"], dy: 34},
+    rates:  {x: 378, y: 340, label: "Control over interest rates", lines: ["Control over", "interest rates"], dy: 34}
   };
 
   const sides = [
-    {ends: ["stable", "capital"], givesUp: "policy", example: "Hong Kong",
-     text: "Hong Kong keeps its currency locked to the US dollar, and money can move in and out freely. To keep that lock, it has to match US interest rates, so it can't set its own."},
-    {ends: ["stable", "policy"], givesUp: "capital", example: "China",
-     text: "China sets its own interest rates and keeps its currency steady. To do both, it limits how much money people can move in and out of the country."},
-    {ends: ["capital", "policy"], givesUp: "stable", example: "United States",
-     text: "The US lets money move freely and sets its own interest rates. In exchange, the dollar's value changes with the market. "}
+    {ends: ["stable", "money"], givesUp: "rates",
+     how: "If money can move freely and your currency is tied to another one, your interest rates have to match that other country's. Set them lower, and savers move their money abroad, so your currency weakens. Set them higher, and money floods in.",
+     cost: "You can't use interest rates to help your own economy, for example to fight a slowdown."},
+    {ends: ["stable", "rates"], givesUp: "money",
+     how: "To set your own interest rates and keep your currency steady, you have to stop money rushing out when your rates are low. So you limit how much money can cross your borders.",
+     cost: "It's harder for people and businesses to invest abroad, and harder for foreign investors to bring money in."},
+    {ends: ["money", "rates"], givesUp: "stable",
+     how: "Money moves freely, and your central bank sets interest rates for your own economy. When your rates are lower than elsewhere, money flows out and your currency weakens. When they're higher, money flows in and it strengthens.",
+     cost: "Your currency's value goes up and down with the market, so import prices and the value of savings can change quickly."}
   ];
 
   const ns = "http://www.w3.org/2000/svg";
@@ -58,27 +59,20 @@ triangle = {
     return e;
   };
 
-  const svg = el("svg", {viewBox: "0 0 600 450", width: "100%", style: "max-width: 600px; display: block; margin: 0 auto; font-family: sans-serif;"});
+  const svg = el("svg", {viewBox: "0 0 440 410", width: "100%", style: "display: block; font-family: sans-serif;"});
 
-  // Sides: a visible line, a wide invisible line that is easy to click, and an example label
+  // Sides: a visible line plus a wide invisible line that is easy to click
   const sideEls = sides.map(s => {
     const [a, b] = s.ends.map(k => corners[k]);
     const g = el("g", {style: "cursor: pointer;"});
     const line = el("line", {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#999", "stroke-width": 4, "stroke-linecap": "round"});
     const hit = el("line", {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "transparent", "stroke-width": 36});
-    // Place the example label just outside the side's midpoint
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const cx = 300, cy = 273;
-    const len = Math.hypot(mx - cx, my - cy);
-    const lx = mx + (mx - cx) / len * 22, ly = my + (my - cy) / len * 22;
-    const anchor = lx < cx - 20 ? "end" : lx > cx + 20 ? "start" : "middle";
-    const label = el("text", {x: lx, y: ly, "text-anchor": anchor, "dominant-baseline": "middle", "font-size": 15, fill: "#555"}, s.example);
-    g.append(line, hit, label);
+    g.append(line, hit);
     svg.append(g);
-    return {s, g, line, label};
+    return {s, g, line};
   });
 
-  // Corners: a dot and a label
+  // Corners: a dot and a two-line label
   const cornerEls = {};
   for (const [k, c] of Object.entries(corners)) {
     const dot = el("circle", {cx: c.x, cy: c.y, r: 11, fill: "#1f4e79"});
@@ -88,27 +82,24 @@ triangle = {
     cornerEls[k] = {dot, label};
   }
 
-  // Turkey dot on the floating side, near the US
-  const [fa, fb] = sides[2].ends.map(k => corners[k]);
-  const tx = fa.x + (fb.x - fa.x) * 0.68, ty = fa.y;
-  const turkey = el("g", {style: "cursor: pointer;"});
-  turkey.append(
-    el("circle", {cx: tx, cy: ty, r: 8, fill: "#c0392b", stroke: "white", "stroke-width": 2}),
-    el("text", {x: tx, y: ty - 16, "text-anchor": "middle", "font-size": 14, "font-weight": "bold", fill: "#c0392b"}, "Turkey")
-  );
-  svg.append(turkey);
-
-  const card = html`<div style="max-width: 600px; margin: 8px auto 0; padding: 12px 14px; border-left: 4px solid #1f4e79; background: #f6f6f6; border-radius: 4px; font: 14px sans-serif; min-height: 3.2em;"></div>`;
-  const prompt = "A country can keep only two of these three goals. <b>Click a side</b> of the triangle to choose two and see what it gives up.";
+  const card = html`<div style="flex: 1 1 260px; min-width: 240px; padding: 14px 16px; border-left: 4px solid #1f4e79; background: #f6f6f6; border-radius: 4px; font: 14px/1.5 sans-serif;"></div>`;
+  const prompt = "A country can keep only two of these three goals.<br><br><b>Click a side</b> of the triangle to choose two and see what has to give.";
   card.innerHTML = prompt;
 
-  function select(side) {
+  const name = k => corners[k].label.toLowerCase();
+
+  function resetLines() {
     for (const se of sideEls) {
-      const on = se.s === side;
-      se.line.setAttribute("stroke", on ? "#1f4e79" : "#ccc");
-      se.line.setAttribute("stroke-width", on ? 8 : 4);
-      se.label.setAttribute("fill", on ? "#1f4e79" : "#aaa");
-      se.label.setAttribute("font-weight", on ? "bold" : "normal");
+      se.line.setAttribute("stroke", "#ccc");
+      se.line.setAttribute("stroke-width", 4);
+    }
+  }
+
+  // Highlight the chosen side, cross out the goal it gives up, explain it
+  function select(side) {
+    resetLines();
+    for (const se of sideEls) {
+      if (se.s === side) { se.line.setAttribute("stroke", "#1f4e79"); se.line.setAttribute("stroke-width", 8); }
     }
     for (const [k, c] of Object.entries(cornerEls)) {
       const lost = k === side.givesUp;
@@ -117,31 +108,28 @@ triangle = {
       c.label.setAttribute("text-decoration", lost ? "line-through" : "none");
     }
     card.style.borderLeftColor = "#1f4e79";
-    card.innerHTML = `<b>Keeps:</b> ${side.ends.map(k => corners[k].label.toLowerCase()).join(" + ")}<br>` +
-      `<b>Gives up:</b> ${corners[side.givesUp].label.toLowerCase()}<br><span style="color:#444">${side.text}</span>`;
+    card.innerHTML =
+      `<div><b>You keep:</b> ${side.ends.map(name).join(" + ")}</div>` +
+      `<div><b>You give up:</b> ${name(side.givesUp)}</div>` +
+      `<div style="margin-top: 10px;"><b>How it works:</b> ${side.how}</div>` +
+      `<div style="margin-top: 10px;"><b>The cost:</b> ${side.cost}</div>`;
   }
 
   for (const se of sideEls) se.g.addEventListener("click", () => select(se.s));
 
-  turkey.addEventListener("click", e => {
-    e.stopPropagation();
-    select(sides[2]);
-    card.style.borderLeftColor = "#c0392b";
-    card.innerHTML = `<b>Keeps:</b> free movement of money + control over interest rates<br>` +
-      `<b>Gives up:</b> stable exchange rate<br><span style="color:#444">Turkey lets money move freely and sets its own interest rates. In exchange, the lira's value changes with the market.</span>`;
-  });
-
-  return html`<div>${svg}${card}</div>`;
+  const figure = html`<div style="flex: 1 1 320px; max-width: 420px; min-width: 260px;"></div>`;
+  figure.append(svg);
+  return html`<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">${figure}${card}</div>`;
 }
 ```
 
-## Turkey's crisis, 2018 to now
+## The Trilemma in Practice: Turkey's Story
 
-In 2018, one US dollar cost about 4 Turkish lira. Today it costs about 50. Inflation (how fast prices rise) peaked at over 80% in 2022.
+Turkey is a clear example of one side of the triangle. It lets money move freely in and out of the country, and its central bank sets interest rates for its own goals. That means Turkey has to give up on a stable exchange rate. 
 
-Turkey sits on the same side of the triangle as the US: money moves freely, and the central bank sets its own interest rates. So the lira's value depends on the choices the central bank makes. Here is what Turkey chose, step by step.
+You can see the result in the data. In 2018, one US dollar cost about 4 Turkish lira; today it costs about 50. Over the same years, inflation (how fast prices rise) climbed to over 80% a year at its peak in 2022.
 
-*Use Next and Back to walk through each decision. The yellow band shows when it happened. You can also hover over any chart to see all three values for that month.*
+*The walkthrough below follows Turkey's interest-rate and currency related decisions. Use Next and Back to move through them; the yellow band shows when each one happened. You can also hover over any chart to see all three values for that month.*
 
 ```{ojs}
 timeline = {
@@ -176,7 +164,7 @@ timeline = {
   const specs = [
     {key: "policy_rate", label: "Policy rate", title: "Policy rate (%)", color: "#1f4e79", curve: "step-after", fmt: v => v + "%"},
     {key: "inflation", label: "Inflation", title: "Inflation, annual (%)", color: "#c0392b", curve: "linear", fmt: v => v.toFixed(1) + "%"},
-    {key: "usd_try", label: "Lira per $", title: "Lira per US dollar", color: "#2e8b57", curve: "linear", fmt: v => v.toFixed(2)}
+    {key: "lira_loss", label: "Lira's loss in value, past year", title: "Lira's loss in value against the dollar, past year (%)", color: "#2e8b57", curve: "linear", fmt: v => v.toFixed(1) + "%"}
   ];
   const ns = "http://www.w3.org/2000/svg";
   const wrap = html`<div style="position: relative;"></div>`;
@@ -283,15 +271,15 @@ timeline = {
 }
 ```
 
-### The pattern
+### What Turkey's story shows about the trilemma
 
-Across all five steps, one chain repeats: **interest rates affect where people keep their money, and that affects the value of the lira.**
+Across all five steps, one chain repeats: **interest rates affect where people keep their money, and that affects the value of the currency.**
 
 - **Lower rates** → saving in lira pays less → people move their money into dollars → the lira falls faster.
 - **Higher rates** → saving in lira pays more → people keep their money in lira → the lira falls more slowly.
 
-This is the trilemma in action. Turkey chose to let money move freely and to set its own interest rates. Because people can easily move their money out of lira, they react every time rates change, and the lira's value moves with them. That is why Turkey cannot also keep its currency stable.
+This is the trilemma at work. Because Turkey kept money moving freely and set its own interest rates, it could not also keep its currency stable. Every time it used its interest rates, the lira's value moved in response.
 
-## What if you ran Turkey's central bank?
+## Other examples
 
-*(Interest-rate simulator coming soon.)*
+*(Coming soon: other countries' choices, and where each one sits on the triangle.)*
