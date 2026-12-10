@@ -1,34 +1,21 @@
 ---
-title: "MacroTrilemma"
+title: "⚠️ The trilemma"
 subtitle: "The impossible trinity in international economics"
-format: html
-execute:
-  echo: false
 ---
-
-```{ojs}
-data = (await FileAttachment("data/turkey.csv").csv()).map(d => ({
-  date: d3.utcParse("%Y-%m")(d.date),
-  policy_rate: +d.policy_rate,
-  inflation: +d.inflation,
-  usd_try: +d.usd_try,
-  lira_loss: +d.lira_loss
-}))
-```
 
 Countries want several things from their economy at the same time, but some goals conflict. A simple idea from international economics, called the **trilemma**, describes one of the most important of these conflicts: among three goals every country wants, it can have only two.
 
-This page explains the trilemma step by step. First, it introduces the three goals and why they conflict. Then it walks through one real example in detail: Turkey, whose currency has lost most of its value since 2018. Finally, you can explore other examples to see how different countries have handled the trilemma.
+*This explainer has three parts. This first page introduces the three goals and why they conflict. The second walks through one real example in detail: Turkey, whose currency has lost most of its value since 2018. The third lets you explore other examples to see how different countries have handled the trilemma. Use **Next** at the bottom of each page to move on.*
 
-## Three things every country wants
+## 🌍 Three things every country wants
 
 **1. A stable exchange rate.** The exchange rate is how much your currency is worth compared with another currency, such as the US dollar. When it's stable, prices of imported goods stay predictable, and people trust that their savings will keep their value.
 
 **2. Free movement of money.** People and businesses can move money in and out of the country freely: investing abroad, buying foreign currency, or bringing in money from overseas. This attracts investment and makes trade easier.
 
-**3. Control over interest rates.** A country's central bank can raise or lower interest rates to suit its own economy. It can lower rates to encourage borrowing and spending, or raise them to slow down rising prices. Economists call this an *independent monetary policy*.
+**3. Control over interest rates.** A country's <span class="term" tabindex="0" data-def="The public institution that manages a country's currency and sets its main interest rate.">central bank</span> can raise or lower <span class="term" tabindex="0" data-def="The extra amount you earn for saving money, or pay for borrowing it, usually stated as a percentage per year.">interest rates</span> to suit its own economy. It can lower rates to encourage borrowing and spending, or raise them to slow down rising prices. Economists call this an *independent monetary policy*.
 
-## The catch: you can only pick two
+## ‼️ The catch: you can only pick two
 Why? Because money goes where it earns the most. If money can move freely, people will move it to wherever interest rates pay more, and that movement changes the value of the currency. Click a side of the triangle to see how each choice deals with this.
 
 ```{ojs}
@@ -122,164 +109,3 @@ triangle = {
   return html`<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">${figure}${card}</div>`;
 }
 ```
-
-## The Trilemma in Practice: Turkey's Story
-
-Turkey is a clear example of one side of the triangle. It lets money move freely in and out of the country, and its central bank sets interest rates for its own goals. That means Turkey has to give up on a stable exchange rate. 
-
-You can see the result in the data. In 2018, one US dollar cost about 4 Turkish lira; today it costs about 50. Over the same years, inflation (how fast prices rise) climbed to over 80% a year at its peak in 2022.
-
-*The walkthrough below follows Turkey's interest-rate and currency related decisions. Use Next and Back to move through them; the yellow band shows when each one happened. You can also hover over any chart to see all three values for that month.*
-
-```{ojs}
-timeline = {
-  const steps = [
-    {year: "2018", title: "Defending the lira", from: "2018-05-01", to: "2019-06-30",
-     wanted: "To stop a sudden fall in the lira, after tensions with the US and worries about the economy.",
-     decided: "Raised interest rates sharply, to 24%.",
-     happened: "Saving in lira paid more again, money stopped rushing out, and the lira steadied. But loans became very expensive, and the economy slowed.",
-     trilemma: "Turkey kept money free to move and protected the lira, but only by setting its interest rates to defend the currency. It picked two goals and paid for the third."},
-    {year: "2021", title: "Betting on low rates", from: "2021-08-01", to: "2021-12-31",
-     wanted: "Faster growth, more jobs, and cheaper loans for businesses. The government argued that low interest rates would help the economy and, eventually, bring prices down.",
-     decided: "Cut rates from 19% to 14%, even though prices were already rising fast.",
-     happened: "Saving in lira no longer paid off. People moved their savings into dollars, and the lira fell sharply.",
-     trilemma: "Turkey took back control of its interest rates and kept money free to move, so the currency had to give way."},
-    {year: "Late 2021", title: "A workaround", from: "2021-12-01", to: "2022-03-31",
-     wanted: "To stop the lira's fall without raising rates again.",
-     decided: "Promised savers that if the lira fell, the government would cover their losses.",
-     happened: "The lira steadied for a while, but the promise became very expensive as the lira kept slipping.",
-     trilemma: "This was an attempt to have all three goals at once: free-moving money, low rates, and a steady lira. The trilemma says that can't last."},
-    {year: "2022", title: "The cost", from: "2022-01-01", to: "2022-12-31",
-     wanted: "To keep growth going with low rates.",
-     decided: "Kept cutting rates, down to 9%.",
-     happened: "Prices rose over 80% in a year, the fastest in decades. Savings and wages bought much less.",
-     trilemma: "This is the price of giving up a stable currency: a weaker lira made imports more expensive, pushing prices even higher."},
-    {year: "2023 onward", title: "Changing course", from: "2023-05-01", to: "2026-11-30",
-     wanted: "To bring prices under control and win back people's trust in the lira.",
-     decided: "After the 2023 elections, a new economic team raised rates sharply, eventually to 50%.",
-     happened: "The lira first dropped to a more realistic level, then kept falling, but much more slowly. Over time, inflation came down.",
-     trilemma: "Turkey went back to using interest rates to protect its currency. It works, but slowly."}
-  ].map(s => ({...s, from: new Date(s.from), to: new Date(s.to)}));
-
-  const specs = [
-    {key: "policy_rate", label: "Policy rate", title: "Policy rate (%)", color: "#1f4e79", curve: "step-after", fmt: v => v + "%"},
-    {key: "inflation", label: "Inflation", title: "Inflation, annual (%)", color: "#c0392b", curve: "linear", fmt: v => v.toFixed(1) + "%"},
-    {key: "lira_loss", label: "Lira's loss in value, past year", title: "Lira's loss in value against the dollar, past year (%)", color: "#2e8b57", curve: "linear", fmt: v => v.toFixed(1) + "%"}
-  ];
-  const ns = "http://www.w3.org/2000/svg";
-  const wrap = html`<div style="position: relative;"></div>`;
-  const tip = html`<div style="position: absolute; display: none; pointer-events: none; background: white; border: 1px solid #ccc; border-radius: 6px; padding: 6px 10px; font: 13px sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.15); white-space: nowrap; z-index: 10;"></div>`;
-
-  // Draw the three charts, each with a shaded band (for the current step), a hover line and a dot
-  const charts = specs.map(s => {
-    const svg = Plot.plot({
-      width, height: 160, marginLeft: 55, marginTop: 20,
-      x: {type: "utc", domain: d3.extent(data, d => d.date), label: null},
-      y: {label: s.title, grid: true},
-      marks: [
-        Plot.ruleY([0]),
-        Plot.lineY(data, {x: "date", y: s.key, stroke: s.color, strokeWidth: 2, curve: s.curve})
-      ]
-    });
-    const x = svg.scale("x"), y = svg.scale("y");
-    const top = Math.min(...y.range), bottom = Math.max(...y.range);
-    const band = document.createElementNS(ns, "rect");
-    band.setAttribute("y", top);
-    band.setAttribute("height", bottom - top);
-    band.setAttribute("fill", "#f2c94c");
-    band.setAttribute("fill-opacity", 0.25);
-    svg.insertBefore(band, svg.firstChild.nextSibling);
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("stroke", "#555");
-    line.setAttribute("stroke-dasharray", "3,3");
-    line.setAttribute("y1", top);
-    line.setAttribute("y2", bottom);
-    const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("r", 4);
-    dot.setAttribute("fill", s.color);
-    line.style.display = dot.style.display = "none";
-    svg.append(line, dot);
-    wrap.append(svg);
-    return {s, svg, x, y, band, line, dot};
-  });
-  wrap.append(tip);
-
-  // Hover: show all three values for the nearest month
-  const bisect = d3.bisector(d => d.date).center;
-  function show(event, svg) {
-    const rect = svg.getBoundingClientRect();
-    const px = (event.clientX - rect.left) * (svg.viewBox.baseVal.width / rect.width);
-    const d = data[bisect(data, charts[0].x.invert(px))];
-    const cx = charts[0].x.apply(d.date);
-    for (const c of charts) {
-      c.line.setAttribute("x1", cx);
-      c.line.setAttribute("x2", cx);
-      c.dot.setAttribute("cx", cx);
-      c.dot.setAttribute("cy", c.y.apply(d[c.s.key]));
-      c.line.style.display = c.dot.style.display = null;
-    }
-    tip.innerHTML = `<b>${d3.utcFormat("%B %Y")(d.date)}</b><br>` +
-      charts.map(c => `<span style="color:${c.s.color}">●</span> ${c.s.label}: <b>${c.s.fmt(d[c.s.key])}</b>`).join("<br>");
-    const w = wrap.getBoundingClientRect();
-    const left = event.clientX - w.left;
-    tip.style.display = "block";
-    tip.style.left = (left > w.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
-    tip.style.top = (event.clientY - w.top + 12) + "px";
-  }
-  function hide() {
-    for (const c of charts) c.line.style.display = c.dot.style.display = "none";
-    tip.style.display = "none";
-  }
-  for (const c of charts) {
-    c.svg.addEventListener("pointermove", e => show(e, c.svg));
-    c.svg.addEventListener("pointerleave", hide);
-  }
-
-  // The story card with Back / Next
-  const card = html`<div style="margin-top: 12px; padding: 14px 16px; border-left: 4px solid #f2c94c; background: #fbfaf5; border-radius: 4px; font: 15px/1.5 sans-serif;"></div>`;
-  const nav = html`<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font: 14px sans-serif;"></div>`;
-  const btnStyle = "font: 14px sans-serif; padding: 6px 14px; border: 1px solid #333; border-radius: 16px; background: white; color: #222; cursor: pointer;";
-  const back = document.createElement("button"); back.textContent = "← Back"; back.style.cssText = btnStyle;
-  const next = document.createElement("button"); next.textContent = "Next →"; next.style.cssText = btnStyle;
-  const counter = document.createElement("span"); counter.style.color = "#666";
-  nav.append(back, counter, next);
-
-  let i = 0;
-  function render() {
-    const s = steps[i];
-    for (const c of charts) {
-      const x0 = c.x.apply(s.from), x1 = c.x.apply(s.to);
-      c.band.setAttribute("x", x0);
-      c.band.setAttribute("width", Math.max(2, x1 - x0));
-    }
-    card.innerHTML =
-      `<div style="color:#8a6d00; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em;">${s.year}</div>` +
-      `<div style="font-size: 18px; font-weight: bold; margin-bottom: 8px;">${s.title}</div>` +
-      `<div><b>What Turkey wanted:</b> ${s.wanted}</div>` +
-      `<div><b>What it decided:</b> ${s.decided}</div>` +
-      `<div><b>What happened:</b> ${s.happened}</div>` +
-      `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"><b>What the trilemma says:</b> ${s.trilemma}</div>`;
-    counter.textContent = `Step ${i + 1} of ${steps.length}`;
-    back.disabled = i === 0; back.style.opacity = i === 0 ? 0.35 : 1;
-    next.disabled = i === steps.length - 1; next.style.opacity = i === steps.length - 1 ? 0.35 : 1;
-  }
-  back.onclick = () => { if (i > 0) { i--; render(); } };
-  next.onclick = () => { if (i < steps.length - 1) { i++; render(); } };
-  render();
-
-  return html`<div>${wrap}${nav}${card}</div>`;
-}
-```
-
-### What Turkey's story shows about the trilemma
-
-Across all five steps, one chain repeats: **interest rates affect where people keep their money, and that affects the value of the currency.**
-
-- **Lower rates** → saving in lira pays less → people move their money into dollars → the lira falls faster.
-- **Higher rates** → saving in lira pays more → people keep their money in lira → the lira falls more slowly.
-
-This is the trilemma at work. Because Turkey kept money moving freely and set its own interest rates, it could not also keep its currency stable. Every time it used its interest rates, the lira's value moved in response.
-
-## Other examples
-
-*(Coming soon: other countries' choices, and where each one sits on the triangle.)*

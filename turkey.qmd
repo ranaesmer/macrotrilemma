@@ -1,0 +1,212 @@
+---
+title: "🇹🇷 The trilemma in practice: Turkey's story"
+---
+
+```{ojs}
+data = (await FileAttachment("data/turkey.csv").csv()).map(d => ({
+  date: d3.utcParse("%Y-%m")(d.date),
+  policy_rate: +d.policy_rate,
+  inflation: +d.inflation,
+  usd_try: +d.usd_try,
+  lira_loss: +d.lira_loss
+}))
+```
+
+Turkey is a clear example of one side of the triangle. It lets money move freely in and out of the country, and its central bank sets interest rates for its own goals. That means Turkey has to give up on a stable exchange rate.
+
+You can see the result in the data. In 2018, one US dollar cost about 4 Turkish lira; today it costs about 50. Over the same years, <span class="term" tabindex="0" data-def="How fast prices are rising, usually measured as the percentage increase over the past year.">inflation</span> climbed to over 80% a year at its peak in 2022.
+
+*The walkthrough below follows Turkey's interest-rate and currency related decisions. Use Next and Back to move through them; the yellow band shows when each one happened. You can also hover over any chart to see all three values for that month.*
+
+```{ojs}
+timeline = {
+  const steps = [
+    {year: "2018", title: "Defending the lira", from: "2018-05-01", to: "2019-06-30",
+     wanted: "To stop a sudden fall in the lira.",
+     decided: "Raised interest rates sharply, to 24%.",
+     happened: "Money stopped rushing out and the lira steadied, but loans became expensive and the economy slowed.",
+     trilemma: "Turkey protected the lira by setting rates to defend it, giving up control over interest rates.",
+     look: {q: "Look at the green line in the band. After the rate jumped to 24% in September 2018, did the lira's loss get bigger or smaller over the following months?",
+            options: ["Bigger", "Smaller"], answer: 1,
+            right: "Yes. The lira's loss peaked in late 2018, then got smaller through 2019.",
+            wrong: "Look again: after peaking in late 2018, the green line falls through 2019."}},
+    {year: "2021", title: "Betting on low rates", from: "2021-08-01", to: "2021-12-31",
+     wanted: "Faster growth and cheaper loans. The government argued low rates would also bring prices down.",
+     decided: "Cut rates from 19% to 14%, even though prices were already rising fast.",
+     happened: "Saving in lira stopped paying off, people switched to dollars, and the lira fell sharply.",
+     trilemma: "Turkey used its control over rates, so the currency had to give way.",
+     look: {q: "Look at the green line in the band. As rates were cut, did the lira's loss grow or shrink?",
+            options: ["Grew", "Shrank", "Stayed about the same"], answer: 0,
+            right: "Yes. The green line rises steeply toward the end of 2021.",
+            wrong: "Look again: the green line climbs steeply toward the end of the band."}},
+    {year: "Late 2021", title: "A workaround", from: "2021-12-01", to: "2022-03-31",
+     wanted: "To stop the lira's fall without raising rates.",
+     decided: "Launched a <span class='term' tabindex='0' data-def='A 2021 Turkish program, known as KKM, that paid savers extra if the lira fell, so they would keep their money in lira.'>savings protection scheme</span>, promising to cover savers' losses if the lira fell.",
+     happened: "The lira steadied for a while, but the promise became very expensive.",
+     trilemma: "An attempt to have all three goals at once, which the trilemma says can't last.",
+     look: {q: "Look at the red line in the band. After the savings scheme started, did prices stop rising?",
+            options: ["Yes, prices stopped rising", "No, prices kept rising"], answer: 1,
+            right: "Right. The red line keeps climbing through early 2022.",
+            wrong: "Look again: the red line keeps climbing through the band."}},
+    {year: "2022", title: "The cost", from: "2022-01-01", to: "2022-12-31",
+     wanted: "To keep growth going with low rates.",
+     decided: "Kept cutting rates, down to 9%.",
+     happened: "Prices rose over 80% in a year, so savings and wages bought much less.",
+     trilemma: "A weaker lira made imports pricier, pushing prices even higher: the cost of giving up a stable currency.",
+     look: {q: "Compare the blue line (interest rate) and the red line (inflation) in the band. Which was higher?",
+            options: ["The interest rate", "Inflation"], answer: 1,
+            right: "Yes. Rates stayed between 9% and 14%, while inflation climbed past 80%. Saving in lira lost money.",
+            wrong: "Look again: the red line is far above the blue line throughout 2022."}},
+    {year: "2023 onward", title: "Changing course", from: "2023-05-01", to: "2026-11-30",
+     wanted: "To bring prices under control and rebuild trust in the lira.",
+     decided: "A new economic team raised rates sharply, eventually to 50%.",
+     happened: "The lira kept falling, but more slowly, and inflation came down.",
+     trilemma: "Turkey went back to using rates to protect its currency. It works, but slowly.",
+     look: {q: "Look at the green line from 2024 onward. Is the lira's loss growing, shrinking, or staying high?",
+            options: ["Growing", "Shrinking, then leveling off", "Staying high"], answer: 1,
+            right: "Yes. The green line falls during 2024, then levels off much lower. The lira is still losing value, but more slowly.",
+            wrong: "Look again: from 2024, the green line drops and then flattens out at a lower level."}}
+  ].map(s => ({...s, from: new Date(s.from), to: new Date(s.to)}));
+
+  const specs = [
+    {key: "policy_rate", label: "Policy rate", title: "Policy rate (%)", color: "#1f4e79", curve: "step-after", fmt: v => v + "%",
+     note: "The interest rate set by Turkey's central bank: its main tool for steering the economy."},
+    {key: "inflation", label: "Inflation", title: "Inflation, annual (%)", color: "#c0392b", curve: "linear", fmt: v => v.toFixed(1) + "%",
+     note: "How fast prices are rising. Compare it with the policy rate: when inflation is higher, saving in lira loses money."},
+    {key: "lira_loss", label: "Lira's loss in value, past year", title: "Lira's loss in value against the dollar, past year (%)", color: "#2e8b57", curve: "linear", fmt: v => v.toFixed(1) + "%",
+     note: "How much value the lira lost against the US dollar over the past year. Higher means the lira is falling faster."}
+  ];
+  const ns = "http://www.w3.org/2000/svg";
+  const wrap = html`<div style="position: relative;"></div>`;
+  const tip = html`<div style="position: absolute; display: none; pointer-events: none; background: white; border: 1px solid #ccc; border-radius: 6px; padding: 6px 10px; font: 13px sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.15); white-space: nowrap; z-index: 10;"></div>`;
+
+  // Draw the three charts, each with a shaded band (for the current step), a hover line and a dot
+  const charts = specs.map(s => {
+    const svg = Plot.plot({
+      width, height: 160, marginLeft: 55, marginTop: 20,
+      x: {type: "utc", domain: d3.extent(data, d => d.date), label: null},
+      y: {label: null, grid: true},
+      marks: [
+        Plot.ruleY([0]),
+        Plot.lineY(data, {x: "date", y: s.key, stroke: s.color, strokeWidth: 2, curve: s.curve})
+      ]
+    });
+    const x = svg.scale("x"), y = svg.scale("y");
+    const top = Math.min(...y.range), bottom = Math.max(...y.range);
+    const band = document.createElementNS(ns, "rect");
+    band.setAttribute("y", top);
+    band.setAttribute("height", bottom - top);
+    band.setAttribute("fill", "#f2c94c");
+    band.setAttribute("fill-opacity", 0.25);
+    svg.insertBefore(band, svg.firstChild.nextSibling);
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("stroke", "#555");
+    line.setAttribute("stroke-dasharray", "3,3");
+    line.setAttribute("y1", top);
+    line.setAttribute("y2", bottom);
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("r", 4);
+    dot.setAttribute("fill", s.color);
+    line.style.display = dot.style.display = "none";
+    svg.append(line, dot);
+    wrap.append(html`<div style="font: 13px/1.4 sans-serif; color: #555; margin: 14px 0 0 0;"><b style="color: #222;">${s.title}</b><br>${s.note}</div>`);
+    wrap.append(svg);
+    return {s, svg, x, y, band, line, dot};
+  });
+  wrap.append(tip);
+
+  // Hover: show all three values for the nearest month
+  const bisect = d3.bisector(d => d.date).center;
+  function show(event, svg) {
+    const rect = svg.getBoundingClientRect();
+    const px = (event.clientX - rect.left) * (svg.viewBox.baseVal.width / rect.width);
+    const d = data[bisect(data, charts[0].x.invert(px))];
+    const cx = charts[0].x.apply(d.date);
+    for (const c of charts) {
+      c.line.setAttribute("x1", cx);
+      c.line.setAttribute("x2", cx);
+      c.dot.setAttribute("cx", cx);
+      c.dot.setAttribute("cy", c.y.apply(d[c.s.key]));
+      c.line.style.display = c.dot.style.display = null;
+    }
+    tip.innerHTML = `<b>${d3.utcFormat("%B %Y")(d.date)}</b><br>` +
+      charts.map(c => `<span style="color:${c.s.color}">●</span> ${c.s.label}: <b>${c.s.fmt(d[c.s.key])}</b>`).join("<br>");
+    const w = wrap.getBoundingClientRect();
+    const left = event.clientX - w.left;
+    tip.style.display = "block";
+    tip.style.left = (left > w.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
+    tip.style.top = (event.clientY - w.top + 12) + "px";
+  }
+  function hide() {
+    for (const c of charts) c.line.style.display = c.dot.style.display = "none";
+    tip.style.display = "none";
+  }
+  for (const c of charts) {
+    c.svg.addEventListener("pointermove", e => show(e, c.svg));
+    c.svg.addEventListener("pointerleave", hide);
+  }
+
+  // The story card with Back / Next
+  const card = html`<div style="margin-top: 12px; padding: 14px 16px; border-left: 4px solid #f2c94c; background: #fbfaf5; border-radius: 4px; font: 15px/1.5 sans-serif;"></div>`;
+  const nav = html`<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font: 14px sans-serif;"></div>`;
+  const btnStyle = "font: 14px sans-serif; padding: 6px 14px; border: 1px solid #333; border-radius: 16px; background: white; color: #222; cursor: pointer;";
+  const back = document.createElement("button"); back.textContent = "← Back"; back.style.cssText = btnStyle;
+  const next = document.createElement("button"); next.textContent = "Next →"; next.style.cssText = btnStyle;
+  const counter = document.createElement("span"); counter.style.color = "#666";
+  nav.append(back, counter, next);
+
+  let i = 0;
+  function render() {
+    const s = steps[i];
+    for (const c of charts) {
+      const x0 = c.x.apply(s.from), x1 = c.x.apply(s.to);
+      c.band.setAttribute("x", x0);
+      c.band.setAttribute("width", Math.max(2, x1 - x0));
+    }
+    card.innerHTML =
+      `<div style="color:#8a6d00; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em;">${s.year}</div>` +
+      `<div style="font-size: 18px; font-weight: bold; margin-bottom: 8px;">${s.title}</div>` +
+      `<div><b>What Turkey wanted:</b> ${s.wanted}</div>` +
+      `<div><b>What it decided:</b> ${s.decided}</div>` +
+      `<div style="margin-top: 10px; padding: 10px 12px; background: white; border: 1px solid #e5e0cc; border-radius: 6px;"><b>Look at the charts:</b> ${s.look.q}</div>`;
+
+    // Answer buttons: picking one shows feedback, then the rest of the step
+    const opts = document.createElement("div");
+    opts.style.cssText = "display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;";
+    const reveal = document.createElement("div");
+    s.look.options.forEach((label, k) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.style.cssText = btnStyle;
+      b.onclick = () => {
+        const right = k === s.look.answer;
+        for (const other of opts.children) { other.disabled = true; other.style.cursor = "default"; other.style.opacity = 0.5; }
+        b.style.opacity = 1;
+        b.style.background = right ? "#2e7d32" : "#c0392b";
+        b.style.color = "white";
+        reveal.innerHTML =
+          `<div style="margin-top: 10px; color: ${right ? "#2e7d32" : "#a33"};">${right ? s.look.right : s.look.wrong}</div>` +
+          `<div style="margin-top: 10px;"><b>What happened:</b> ${s.happened}</div>` +
+          `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"><b>What the trilemma says:</b> ${s.trilemma}</div>`;
+      };
+      opts.append(b);
+    });
+    card.append(opts, reveal);
+    counter.textContent = `Step ${i + 1} of ${steps.length}`;
+    back.disabled = i === 0; back.style.opacity = i === 0 ? 0.35 : 1;
+    next.disabled = i === steps.length - 1; next.style.opacity = i === steps.length - 1 ? 0.35 : 1;
+  }
+  back.onclick = () => { if (i > 0) { i--; render(); } };
+  next.onclick = () => { if (i < steps.length - 1) { i++; render(); } };
+  render();
+
+  return html`<div>${wrap}${nav}${card}</div>`;
+}
+```
+
+### ₺ What Turkey's story shows about the trilemma
+
+Turkey's experience shows the trilemma working in real life. Because Turkey let money move freely and set its own interest rates, it could not also keep its currency stable. Every interest-rate decision showed up in the value of the lira:
+
+- When rates were **below inflation**, saving in lira lost money, so people moved into dollars and the lira fell quickly.
+- When rates were **above inflation**, saving in lira paid off, so people kept their money in lira and the lira fell more slowly.

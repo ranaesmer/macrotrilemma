@@ -1,0 +1,184 @@
+---
+title: " 🌍 Other countries, different choices"
+---
+
+Every country faces the trilemma, but not every country makes the same choice. Read how each country handles its currency, its money flows and its interest rates, then click the side of the triangle that matches its choice.
+
+```{ojs}
+countryExamples = {
+  const corners = {
+    stable: {x: 220, y: 78,  label: "Stable exchange rate",        lines: ["Stable", "exchange rate"],      dy: -44},
+    money:  {x: 62,  y: 340, label: "Free movement of money",      lines: ["Free movement", "of money"],     dy: 34},
+    rates:  {x: 378, y: 340, label: "Control over interest rates", lines: ["Control over", "interest rates"], dy: 34}
+  };
+
+  // Each side is named by the goal it gives up
+  const sides = [
+    {givesUp: "rates",  ends: ["stable", "money"]},
+    {givesUp: "money",  ends: ["stable", "rates"]},
+    {givesUp: "stable", ends: ["money", "rates"]}
+  ];
+
+  // Hint shown when the reader crosses out a goal this country actually keeps
+  const hints = {
+    stable: "Look again: does this country keep its currency steady?",
+    money:  "Look again: can money move in and out of this country freely?",
+    rates:  "Look again: does this country's central bank set interest rates for its own economy?"
+  };
+
+  const examples = [
+    {name: "Hong Kong", label: ["Hong Kong"], givesUp: "rates", t: 0.38,
+     description: "Hong Kong's government has promised that 7.8 Hong Kong dollars will always buy 1 US dollar, and it has kept that promise since 1983. People in Hong Kong can buy foreign stocks, keep savings in bank accounts abroad, or bring money home without any restrictions.",
+     after: "To keep its promise, Hong Kong's interest rates have to follow US rates. When investors bet against the Hong Kong dollar in 1998, Hong Kong kept the promise, and its interest rates shot up."},
+    {name: "China", label: ["China"], givesUp: "money", t: 0.5,
+     description: "In China, people can exchange only a limited amount of yuan for foreign currency each year, and companies need government approval to invest large sums abroad. China's central bank raises or lowers its key rate based on what the Chinese economy needs, and the <span class='term' tabindex='0' data-def='China&#39;s currency, also called the renminbi.'>yuan</span> is kept within a narrow range against the US dollar.",
+     after: "By limiting how much money can leave, China can set interest rates for its own economy without its currency falling as savers look for better returns elsewhere."},
+    {name: "United States", label: ["United States"], givesUp: "stable", t: 0.5,
+     description: "Anyone can buy US stocks, or move dollars to and from banks abroad, without limits. The US central bank raises or lowers its key rate depending on jobs and prices in the US. How many euros or yen one dollar buys can change a lot from one year to the next.",
+     after: "The dollar can rise or fall against other currencies, sometimes by a lot in a single year. The US accepts this in exchange for setting its own rates."},
+    {name: "Switzerland (2011–15)", label: ["Switzerland", "(2011–15)"], givesUp: "rates", t: 0.7,
+     description: "From 2011 to 2015, Switzerland's central bank promised that its <span class='term' tabindex='0' data-def='Switzerland&#39;s currency.'>franc</span> would not rise above a set value against the euro, and it bought euros whenever needed to keep that promise. People and businesses could move savings in and out of Switzerland without restrictions.",
+     after: "Holding the franc steady meant Switzerland's interest rates had to serve that goal, not its own economy. In 2015, it stopped holding the franc steady, and the franc jumped sharply in a single day. Switzerland had switched sides: it now gives up a stable exchange rate instead."}
+  ];
+
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, text) => {
+    const e = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  const svg = el("svg", {viewBox: "-30 0 500 410", width: "100%", style: "display: block; font-family: sans-serif;"});
+  const center = {x: 220, y: 253};
+
+  // Sides: a visible line plus a wide invisible line that is easy to click
+  const sideEls = sides.map(s => {
+    const [a, b] = s.ends.map(k => corners[k]);
+    const g = el("g", {style: "cursor: pointer;"});
+    const line = el("line", {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#999", "stroke-width": 4, "stroke-linecap": "round"});
+    const hit = el("line", {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "transparent", "stroke-width": 36});
+    g.append(line, hit);
+    svg.append(g);
+    return {s, g, line, a, b};
+  });
+
+  // Corners: a dot and a two-line label
+  const cornerEls = {};
+  for (const [k, c] of Object.entries(corners)) {
+    const dot = el("circle", {cx: c.x, cy: c.y, r: 11, fill: "#1f4e79"});
+    const label = el("text", {x: c.x, y: c.y + c.dy, "text-anchor": "middle", "font-size": 15, "font-weight": "bold", fill: "#222"});
+    c.lines.forEach((t, i) => label.append(el("tspan", {x: c.x, dy: i === 0 ? 0 : 18}, t)));
+    svg.append(dot, label);
+    cornerEls[k] = {dot, label};
+  }
+
+  // Layer for the countries the reader has placed
+  const placedLayer = el("g");
+  svg.append(placedLayer);
+
+  function placeCountry(ex) {
+    const se = sideEls.find(d => d.s.givesUp === ex.givesUp);
+    const px = se.a.x + (se.b.x - se.a.x) * ex.t, py = se.a.y + (se.b.y - se.a.y) * ex.t;
+    const len = Math.hypot(px - center.x, py - center.y);
+    const ox = (px - center.x) / len, oy = (py - center.y) / len;
+    const lx = px + ox * 16, ly = py + oy * 16 + 4;
+    const anchor = ox < -0.3 ? "end" : ox > 0.3 ? "start" : "middle";
+    const label = el("text", {x: lx, y: ly, "text-anchor": anchor, "font-size": 13, "font-weight": "bold", fill: "#c0392b"});
+    ex.label.forEach((t, k) => label.append(el("tspan", {x: lx, dy: k === 0 ? 0 : 15}, t)));
+    placedLayer.append(el("circle", {cx: px, cy: py, r: 6, fill: "#c0392b", stroke: "white", "stroke-width": 2}), label);
+  }
+
+  function resetTriangle() {
+    for (const se of sideEls) { se.line.setAttribute("stroke", "#999"); se.line.setAttribute("stroke-width", 4); }
+    for (const c of Object.values(cornerEls)) {
+      c.dot.setAttribute("fill", "#1f4e79");
+      c.label.setAttribute("fill", "#222");
+      c.label.setAttribute("text-decoration", "none");
+    }
+  }
+
+  function showSide(givesUp, color) {
+    for (const se of sideEls) {
+      const on = se.s.givesUp === givesUp;
+      se.line.setAttribute("stroke", on ? color : "#ccc");
+      se.line.setAttribute("stroke-width", on ? 8 : 4);
+    }
+    for (const [k, c] of Object.entries(cornerEls)) {
+      const lost = k === givesUp;
+      c.dot.setAttribute("fill", lost ? "#ddd" : "#1f4e79");
+      c.label.setAttribute("fill", lost ? "#bbb" : "#222");
+      c.label.setAttribute("text-decoration", lost ? "line-through" : "none");
+    }
+  }
+
+  const card = html`<div style="flex: 1 1 260px; min-width: 240px; min-height: 160px; padding: 14px 16px; border-left: 4px solid #1f4e79; background: #f6f6f6; border-radius: 4px; font: 14px/1.5 sans-serif;"></div>`;
+  const btnStyle = "margin-top: 12px; font: 14px sans-serif; padding: 6px 14px; border: 1px solid #333; border-radius: 16px; background: white; color: #222; cursor: pointer;";
+  const name = k => corners[k].label.toLowerCase();
+
+  let i = 0, solved = false;
+
+  function showQuestion(hint) {
+    const ex = examples[i];
+    card.style.borderLeftColor = "#1f4e79";
+    card.innerHTML =
+      `<div style="color: #666; font-size: 13px;">Example ${i + 1} of ${examples.length}</div>` +
+      `<div style="font-size: 17px; font-weight: bold; margin: 2px 0 8px;">${ex.name}</div>` +
+      `<div>${ex.description}</div>` +
+      `<div style="margin-top: 10px;"><b>Click the side of the triangle that matches this choice.</b></div>` +
+      (hint ? `<div style="margin-top: 10px; color: #a33;">${hint}</div>` : "");
+  }
+
+  function showAnswer() {
+    const ex = examples[i];
+    const kept = sides.find(s => s.givesUp === ex.givesUp).ends;
+    card.style.borderLeftColor = "#2e7d32";
+    card.innerHTML =
+      `<div style="color: #666; font-size: 13px;">Example ${i + 1} of ${examples.length}</div>` +
+      `<div style="font-size: 17px; font-weight: bold; margin: 2px 0 8px;">${ex.name}</div>` +
+      `<div style="color: #2e7d32; font-weight: bold; margin-bottom: 6px;">That's right.</div>` +
+      `<div><b>Keeps:</b> ${kept.map(name).join(" + ")}</div>` +
+      `<div><b>Gives up:</b> ${name(ex.givesUp)}</div>` +
+      `<div style="margin-top: 10px;">${ex.after}</div>`;
+    const next = document.createElement("button");
+    next.style.cssText = btnStyle;
+    next.textContent = i < examples.length - 1 ? "Next example →" : "See all countries";
+    next.onclick = () => { i++; solved = false; resetTriangle(); i < examples.length ? showQuestion() : showSummary(); };
+    card.append(next);
+  }
+
+  function showSummary() {
+    card.style.borderLeftColor = "#1f4e79";
+    card.innerHTML =
+      `<div style="font-size: 17px; font-weight: bold; margin-bottom: 8px;">All the countries</div>` +
+      `<div>No country has all three. Each one gives up a different goal, depending on what it values most.</div>`;
+    const again = document.createElement("button");
+    again.style.cssText = btnStyle;
+    again.textContent = "Start over";
+    again.onclick = () => { i = 0; solved = false; placedLayer.replaceChildren(); resetTriangle(); showQuestion(); };
+    card.append(again);
+  }
+
+  for (const se of sideEls) {
+    se.g.addEventListener("click", () => {
+      if (i >= examples.length || solved) return;
+      const ex = examples[i];
+      if (se.s.givesUp === ex.givesUp) {
+        solved = true;
+        showSide(se.s.givesUp, "#2e7d32");
+        placeCountry(ex);
+        showAnswer();
+      } else {
+        showSide(se.s.givesUp, "#c0392b");
+        showQuestion(`Not quite. ${hints[se.s.givesUp]}`);
+      }
+    });
+  }
+
+  showQuestion();
+
+  const figure = html`<div style="flex: 1 1 320px; max-width: 440px; min-width: 260px;"></div>`;
+  figure.append(svg);
+  return html`<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">${figure}${card}</div>`;
+}
+```
