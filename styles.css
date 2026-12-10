@@ -6,4 +6,12 @@
   background: #222; color: #fff;
   font-size: 13px; line-height: 1.4; font-weight: normal; font-style: normal;
 }
- 
+
+body {
+  background-color: #f2f7fc;
+}
+
+#quarto-sidebar,
+.sidebar {
+  background-color: white;
+}
