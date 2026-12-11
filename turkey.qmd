@@ -180,14 +180,20 @@ timeline = {
       b.style.cssText = btnStyle;
       b.onclick = () => {
         const right = k === s.look.answer;
-        for (const other of opts.children) { other.disabled = true; other.style.cursor = "default"; other.style.opacity = 0.5; }
-        b.style.opacity = 1;
         b.style.background = right ? "#2e7d32" : "#c0392b";
         b.style.color = "white";
-        reveal.innerHTML =
-          `<div style="margin-top: 10px; color: ${right ? "#2e7d32" : "#a33"};">${right ? s.look.right : s.look.wrong}</div>` +
-          `<div style="margin-top: 10px;"><b>What happened:</b> ${s.happened}</div>` +
-          `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"><b>What the trilemma says:</b> ${s.trilemma}</div>`;
+        if (right) {
+          // Correct: lock the buttons and show the rest of the step
+          for (const other of opts.children) { other.disabled = true; other.style.cursor = "default"; if (other !== b) other.style.opacity = 0.5; }
+          reveal.innerHTML =
+            `<div style="margin-top: 10px; color: #2e7d32;">${s.look.right}</div>` +
+            `<div style="margin-top: 10px;"><b>What happened:</b> ${s.happened}</div>` +
+            `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"><b>What the trilemma says:</b> ${s.trilemma}</div>`;
+        } else {
+          // Wrong: show a hint, rule out this option, and let the reader try again
+          b.disabled = true; b.style.cursor = "default"; b.style.opacity = 0.6;
+          reveal.innerHTML = `<div style="margin-top: 10px; color: #a33;">${s.look.wrong} Try another answer.</div>`;
+        }
       };
       opts.append(b);
     });

@@ -377,28 +377,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a>      b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">cssText</span> <span class="op">=</span> btnStyle<span class="op">;</span></span>
 <span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a>      b<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
 <span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> right <span class="op">=</span> k <span class="op">===</span> s<span class="op">.</span><span class="at">look</span><span class="op">.</span><span class="at">answer</span><span class="op">;</span></span>
-<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (<span class="kw">const</span> other <span class="kw">of</span> opts<span class="op">.</span><span class="at">children</span>) { other<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> other<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">cursor</span> <span class="op">=</span> <span class="st">"default"</span><span class="op">;</span> other<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> <span class="fl">0.5</span><span class="op">;</span> }</span>
-<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">background</span> <span class="op">=</span> right <span class="op">?</span> <span class="st">"#2e7d32"</span> <span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">;</span></span>
-<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">color</span> <span class="op">=</span> <span class="st">"white"</span><span class="op">;</span></span>
-<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>        reveal<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span></span>
-<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>          <span class="vs">`&lt;div style="margin-top: 10px; color: </span><span class="sc">${</span>right <span class="op">?</span> <span class="st">"#2e7d32"</span> <span class="op">:</span> <span class="st">"#a33"</span><span class="sc">}</span><span class="vs">;"&gt;</span><span class="sc">${</span>right <span class="op">?</span> s<span class="op">.</span><span class="at">look</span><span class="op">.</span><span class="at">right</span> <span class="op">:</span> s<span class="op">.</span><span class="at">look</span><span class="op">.</span><span class="at">wrong</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span> <span class="op">+</span></span>
-<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>          <span class="vs">`&lt;div style="margin-top: 10px;"&gt;&lt;b&gt;What happened:&lt;/b&gt; </span><span class="sc">${</span>s<span class="op">.</span><span class="at">happened</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span> <span class="op">+</span></span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>          <span class="vs">`&lt;div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"&gt;&lt;b&gt;What the trilemma says:&lt;/b&gt; </span><span class="sc">${</span>s<span class="op">.</span><span class="at">trilemma</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>      }<span class="op">;</span></span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>      opts<span class="op">.</span><span class="fu">append</span>(b)<span class="op">;</span></span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
-<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>    card<span class="op">.</span><span class="fu">append</span>(opts<span class="op">,</span> reveal)<span class="op">;</span></span>
-<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>    counter<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Step </span><span class="sc">${</span>i <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>steps<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
-<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>    back<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> i <span class="op">===</span> <span class="dv">0</span><span class="op">;</span> back<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> i <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="fl">0.35</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>    next<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> i <span class="op">===</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> next<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> i <span class="op">===</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">?</span> <span class="fl">0.35</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>  back<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="cf">if</span> (i <span class="op">&gt;</span> <span class="dv">0</span>) { i<span class="op">--;</span> <span class="fu">render</span>()<span class="op">;</span> } }<span class="op">;</span></span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>  next<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="cf">if</span> (i <span class="op">&lt;</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span>) { i<span class="op">++;</span> <span class="fu">render</span>()<span class="op">;</span> } }<span class="op">;</span></span>
-<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">render</span>()<span class="op">;</span></span>
-<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span>wrap<span class="sc">}${</span>nav<span class="sc">}${</span>card<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
-<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">background</span> <span class="op">=</span> right <span class="op">?</span> <span class="st">"#2e7d32"</span> <span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">;</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">color</span> <span class="op">=</span> <span class="st">"white"</span><span class="op">;</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (right) {</span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>          <span class="co">// Correct: lock the buttons and show the rest of the step</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span> (<span class="kw">const</span> other <span class="kw">of</span> opts<span class="op">.</span><span class="at">children</span>) { other<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> other<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">cursor</span> <span class="op">=</span> <span class="st">"default"</span><span class="op">;</span> <span class="cf">if</span> (other <span class="op">!==</span> b) other<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> <span class="fl">0.5</span><span class="op">;</span> }</span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>          reveal<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>            <span class="vs">`&lt;div style="margin-top: 10px; color: #2e7d32;"&gt;</span><span class="sc">${</span>s<span class="op">.</span><span class="at">look</span><span class="op">.</span><span class="at">right</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span> <span class="op">+</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>            <span class="vs">`&lt;div style="margin-top: 10px;"&gt;&lt;b&gt;What happened:&lt;/b&gt; </span><span class="sc">${</span>s<span class="op">.</span><span class="at">happened</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span> <span class="op">+</span></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>            <span class="vs">`&lt;div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e0cc;"&gt;&lt;b&gt;What the trilemma says:&lt;/b&gt; </span><span class="sc">${</span>s<span class="op">.</span><span class="at">trilemma</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>          <span class="co">// Wrong: show a hint, rule out this option, and let the reader try again</span></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>          b<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">cursor</span> <span class="op">=</span> <span class="st">"default"</span><span class="op">;</span> b<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> <span class="fl">0.6</span><span class="op">;</span></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>          reveal<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`&lt;div style="margin-top: 10px; color: #a33;"&gt;</span><span class="sc">${</span>s<span class="op">.</span><span class="at">look</span><span class="op">.</span><span class="at">wrong</span><span class="sc">}</span><span class="vs"> Try another answer.&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>      }<span class="op">;</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>      opts<span class="op">.</span><span class="fu">append</span>(b)<span class="op">;</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>    card<span class="op">.</span><span class="fu">append</span>(opts<span class="op">,</span> reveal)<span class="op">;</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>    counter<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Step </span><span class="sc">${</span>i <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>steps<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>    back<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> i <span class="op">===</span> <span class="dv">0</span><span class="op">;</span> back<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> i <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="fl">0.35</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>    next<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> i <span class="op">===</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> next<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">opacity</span> <span class="op">=</span> i <span class="op">===</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">?</span> <span class="fl">0.35</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>  back<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="cf">if</span> (i <span class="op">&gt;</span> <span class="dv">0</span>) { i<span class="op">--;</span> <span class="fu">render</span>()<span class="op">;</span> } }<span class="op">;</span></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>  next<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="cf">if</span> (i <span class="op">&lt;</span> steps<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span>) { i<span class="op">++;</span> <span class="fu">render</span>()<span class="op">;</span> } }<span class="op">;</span></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>  <span class="fu">render</span>()<span class="op">;</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span>wrap<span class="sc">}${</span>nav<span class="sc">}${</span>card<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -418,231 +424,364 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <style>
-mark.hl { background: #fff176; color: inherit; padding: 0; cursor: pointer; border-radius: 2px; }
-mark.hl:hover { background: #ffe94d; }
-#hl-button, #hl-clear {
-  position: absolute; z-index: 1000; display: none;
-  font: 13px sans-serif; padding: 4px 10px; border-radius: 14px;
-  border: 1px solid #333; background: white; color: #222; cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-#hl-clear { position: fixed; right: 16px; bottom: 16px; }
+  mark.hl {
+    background: #fff176;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  mark.hl:hover {
+    background: #ffe94d;
+  }
+  #hl-button,
+  #hl-clear {
+    position: absolute;
+    z-index: 1000;
+    display: none;
+    font: 13px sans-serif;
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1px solid #333;
+    background: white;
+    color: #222;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  #hl-clear {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+  }
 
-#notes-toggle {
-  position: fixed; right: 16px; bottom: 56px; z-index: 1000;
-  font: 13px sans-serif; padding: 6px 12px; border-radius: 16px;
-  border: 1px solid #333; background: white; color: #222; cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-#notes-panel {
-  position: fixed; right: 16px; bottom: 96px; z-index: 1000; display: none;
-  width: 300px; max-width: calc(100vw - 32px); padding: 10px 12px;
-  background: white; border: 1px solid #ccc; border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18); font: 13px sans-serif;
-}
-#notes-panel textarea {
-  width: 100%; height: 180px; box-sizing: border-box; resize: vertical;
-  font: 14px/1.4 sans-serif; padding: 8px; border: 1px solid #ccc; border-radius: 6px;
-}
-#notes-panel .notes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-#notes-panel .notes-close { border: none; background: none; font-size: 18px; cursor: pointer; color: #555; }
-#notes-panel .notes-hint { color: #777; margin-top: 4px; }
+  #notes-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 56px;
+    z-index: 1000;
+    font: 13px sans-serif;
+    padding: 6px 12px;
+    border-radius: 16px;
+    border: 1px solid #333;
+    background: white;
+    color: #222;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  #notes-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 96px;
+    z-index: 1000;
+    display: none;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    font: 13px sans-serif;
+  }
+  #notes-panel textarea {
+    width: 100%;
+    height: 180px;
+    box-sizing: border-box;
+    resize: vertical;
+    font: 14px/1.4 sans-serif;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  #notes-panel .notes-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  #notes-panel .notes-close {
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #555;
+  }
+  #notes-panel .notes-hint {
+    color: #777;
+    margin-top: 4px;
+  }
 
-#hl-tip {
-  position: fixed; right: 16px; bottom: 96px; z-index: 1001; width: 260px; max-width: calc(100vw - 32px);
-  padding: 12px 14px; background: #222; color: white; border-radius: 8px;
-  font: 13px/1.45 sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-}
-#hl-tip button {
-  margin-top: 8px; font: 13px sans-serif; padding: 4px 12px; border-radius: 14px;
-  border: none; background: white; color: #222; cursor: pointer;
-}
+  #hl-tip {
+    position: fixed;
+    right: 16px;
+    bottom: 96px;
+    z-index: 1001;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 14px;
+    background: #222;
+    color: white;
+    border-radius: 8px;
+    font: 13px/1.45 sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  #hl-tip button {
+    margin-top: 8px;
+    font: 13px sans-serif;
+    padding: 4px 12px;
+    border-radius: 14px;
+    border: none;
+    background: white;
+    color: #222;
+    cursor: pointer;
+  }
 </style>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  // Text readers can highlight: paragraphs, list items and headings in the main text,
-  // but not inside the interactive cells, which redraw themselves.
-  const root = document.querySelector("#quarto-document-content") || document.querySelector("main") || document.body;
-  const blockSelector = "p, li, h2, h3, h4";
-  const isExcluded = el => !!el.closest(".cell, .cell-output-display, .observablehq, svg, button, #hl-button, #hl-clear");
-  const blocks = () => [...root.querySelectorAll(blockSelector)].filter(b => !isExcluded(b) && !b.querySelector(blockSelector));
-  const key = "macrotrilemma-highlights:" + location.pathname;
+  document.addEventListener("DOMContentLoaded", () => {
+    // Text readers can highlight: paragraphs, list items and headings in the main text,
+    // but not inside the interactive cells, which redraw themselves.
+    const root =
+      document.querySelector("#quarto-document-content") ||
+      document.querySelector("main") ||
+      document.body;
+    const blockSelector = "p, li, h2, h3, h4";
+    const isExcluded = (el) =>
+      !!el.closest(
+        ".cell, .cell-output-display, .observablehq, svg, button, #hl-button, #hl-clear",
+      );
+    const blocks = () =>
+      [...root.querySelectorAll(blockSelector)].filter(
+        (b) => !isExcluded(b) && !b.querySelector(blockSelector),
+      );
+    const key = "macrotrilemma-highlights:" + location.pathname;
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } };
-  const store = data => { try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {} };
-
-  // All text nodes inside an element, in reading order
-  const textNodes = el => {
-    const out = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) out.push(walker.currentNode);
-    return out;
-  };
-
-  // Wrap characters [start, end) of one text node in a highlight
-  const wrapPart = (node, start, end) => {
-    if (end <= start) return;
-    let target = node;
-    if (start > 0) target = target.splitText(start);
-    if (end - start < target.length) target.splitText(end - start);
-    const mark = document.createElement("mark");
-    mark.className = "hl";
-    target.parentNode.insertBefore(mark, target);
-    mark.appendChild(target);
-  };
-
-  // Save: record which character ranges of each block are highlighted
-  const save = () => {
-    const data = {};
-    blocks().forEach((b, i) => {
-      let pos = 0, ranges = [];
-      for (const t of textNodes(b)) {
-        const len = t.length;
-        if (t.parentNode.closest("mark.hl")) {
-          const last = ranges[ranges.length - 1];
-          if (last && last[1] === pos) last[1] = pos + len; else ranges.push([pos, pos + len]);
-        }
-        pos += len;
+    const load = () => {
+      try {
+        return JSON.parse(localStorage.getItem(key)) || {};
+      } catch (e) {
+        return {};
       }
-      if (ranges.length) data[i] = ranges;
-    });
-    store(data);
-    updateClear();
-  };
+    };
+    const store = (data) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {}
+    };
 
-  // Restore saved highlights when the page loads
-  const restore = () => {
-    const data = load(), list = blocks();
-    for (const [i, ranges] of Object.entries(data)) {
-      const b = list[+i];
-      if (!b) continue;
-      for (const [s, e] of ranges) {
-        // A range may cover several text nodes; wrap each uncovered part in turn
-        let changed = true, pos;
-        while (changed) {
-          changed = false;
-          pos = 0;
-          for (const t of textNodes(b)) {
-            const len = t.length, a = Math.max(s, pos), z = Math.min(e, pos + len);
-            if (a < z && !t.parentNode.closest("mark.hl")) { wrapPart(t, a - pos, z - pos); changed = true; break; }
-            pos += len;
+    // All text nodes inside an element, in reading order
+    const textNodes = (el) => {
+      const out = [],
+        walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) out.push(walker.currentNode);
+      return out;
+    };
+
+    // Wrap characters [start, end) of one text node in a highlight
+    const wrapPart = (node, start, end) => {
+      if (end <= start) return;
+      let target = node;
+      if (start > 0) target = target.splitText(start);
+      if (end - start < target.length) target.splitText(end - start);
+      const mark = document.createElement("mark");
+      mark.className = "hl";
+      target.parentNode.insertBefore(mark, target);
+      mark.appendChild(target);
+    };
+
+    // Save: record which character ranges of each block are highlighted
+    const save = () => {
+      const data = {};
+      blocks().forEach((b, i) => {
+        let pos = 0,
+          ranges = [];
+        for (const t of textNodes(b)) {
+          const len = t.length;
+          if (t.parentNode.closest("mark.hl")) {
+            const last = ranges[ranges.length - 1];
+            if (last && last[1] === pos) last[1] = pos + len;
+            else ranges.push([pos, pos + len]);
+          }
+          pos += len;
+        }
+        if (ranges.length) data[i] = ranges;
+      });
+      store(data);
+      updateClear();
+    };
+
+    // Restore saved highlights when the page loads
+    const restore = () => {
+      const data = load(),
+        list = blocks();
+      for (const [i, ranges] of Object.entries(data)) {
+        const b = list[+i];
+        if (!b) continue;
+        for (const [s, e] of ranges) {
+          // A range may cover several text nodes; wrap each uncovered part in turn
+          let changed = true,
+            pos;
+          while (changed) {
+            changed = false;
+            pos = 0;
+            for (const t of textNodes(b)) {
+              const len = t.length,
+                a = Math.max(s, pos),
+                z = Math.min(e, pos + len);
+              if (a < z && !t.parentNode.closest("mark.hl")) {
+                wrapPart(t, a - pos, z - pos);
+                changed = true;
+                break;
+              }
+              pos += len;
+            }
           }
         }
       }
-    }
-    updateClear();
-  };
+      updateClear();
+    };
 
-  // The floating "Highlight" button and the "Clear highlights" button
-  const btn = document.createElement("button");
-  btn.id = "hl-button"; btn.textContent = "Highlight";
-  const clear = document.createElement("button");
-  clear.id = "hl-clear"; clear.textContent = "Clear highlights";
-  document.body.append(btn, clear);
+    // The floating "Highlight" button and the "Clear highlights" button
+    const btn = document.createElement("button");
+    btn.id = "hl-button";
+    btn.textContent = "Highlight";
+    const clear = document.createElement("button");
+    clear.id = "hl-clear";
+    clear.textContent = "Clear highlights";
+    document.body.append(btn, clear);
 
-  const updateClear = () => { clear.style.display = root.querySelector("mark.hl") ? "block" : "none"; };
+    const updateClear = () => {
+      clear.style.display = root.querySelector("mark.hl") ? "block" : "none";
+    };
 
-  const selectedRange = () => {
-    const sel = window.getSelection();
-    if (!sel.rangeCount || sel.isCollapsed) return null;
-    const range = sel.getRangeAt(0);
-    const node = range.commonAncestorContainer;
-    const el = node.nodeType === 1 ? node : node.parentElement;
-    if (!root.contains(el) || isExcluded(el)) return null;
-    return range;
-  };
+    const selectedRange = () => {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return null;
+      const range = sel.getRangeAt(0);
+      const node = range.commonAncestorContainer;
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      if (!root.contains(el) || isExcluded(el)) return null;
+      return range;
+    };
 
-  document.addEventListener("mouseup", e => {
-    if (e.target === btn) return;
-    setTimeout(() => {
+    document.addEventListener("mouseup", (e) => {
+      if (e.target === btn) return;
+      setTimeout(() => {
+        const range = selectedRange();
+        if (!range) {
+          btn.style.display = "none";
+          return;
+        }
+        const r = range.getBoundingClientRect();
+        btn.style.left = window.scrollX + r.left + r.width / 2 - 40 + "px";
+        btn.style.top = window.scrollY + r.top - 36 + "px";
+        btn.style.display = "block";
+      }, 0);
+    });
+
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", () => {
       const range = selectedRange();
-      if (!range) { btn.style.display = "none"; return; }
-      const r = range.getBoundingClientRect();
-      btn.style.left = (window.scrollX + r.left + r.width / 2 - 40) + "px";
-      btn.style.top = (window.scrollY + r.top - 36) + "px";
-      btn.style.display = "block";
-    }, 0);
-  });
-
-  btn.addEventListener("mousedown", e => e.preventDefault());
-  btn.addEventListener("click", () => {
-    const range = selectedRange();
-    btn.style.display = "none";
-    if (!range) return;
-    const allowed = new Set(blocks());
-    const parts = [];
-    for (const b of allowed) {
-      if (!range.intersectsNode(b)) continue;
-      for (const t of textNodes(b)) {
-        if (!range.intersectsNode(t) || t.parentNode.closest("mark.hl")) continue;
-        const start = t === range.startContainer ? range.startOffset : 0;
-        const end = t === range.endContainer ? range.endOffset : t.length;
-        if (end > start && t.data.slice(start, end).trim()) parts.push([t, start, end]);
+      btn.style.display = "none";
+      if (!range) return;
+      const allowed = new Set(blocks());
+      const parts = [];
+      for (const b of allowed) {
+        if (!range.intersectsNode(b)) continue;
+        for (const t of textNodes(b)) {
+          if (!range.intersectsNode(t) || t.parentNode.closest("mark.hl"))
+            continue;
+          const start = t === range.startContainer ? range.startOffset : 0;
+          const end = t === range.endContainer ? range.endOffset : t.length;
+          if (end > start && t.data.slice(start, end).trim())
+            parts.push([t, start, end]);
+        }
       }
-    }
-    parts.forEach(([t, s, e]) => wrapPart(t, s, e));
-    window.getSelection().removeAllRanges();
-    save();
-  });
+      parts.forEach(([t, s, e]) => wrapPart(t, s, e));
+      window.getSelection().removeAllRanges();
+      save();
+    });
 
-  // Click a highlight to remove it
-  root.addEventListener("click", e => {
-    const mark = e.target.closest("mark.hl");
-    if (!mark || window.getSelection().toString()) return;
-    const parent = mark.parentNode;
-    while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
-    mark.remove();
-    parent.normalize();
-    save();
-  });
-
-  clear.addEventListener("click", () => {
-    root.querySelectorAll("mark.hl").forEach(mark => {
+    // Click a highlight to remove it
+    root.addEventListener("click", (e) => {
+      const mark = e.target.closest("mark.hl");
+      if (!mark || window.getSelection().toString()) return;
       const parent = mark.parentNode;
       while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
       mark.remove();
       parent.normalize();
+      save();
     });
-    save();
+
+    clear.addEventListener("click", () => {
+      root.querySelectorAll("mark.hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+        mark.remove();
+        parent.normalize();
+      });
+      save();
+    });
+
+    // Notes: one note box shared by all pages, saved in the reader's browser
+    const notesKey = "macrotrilemma-notes";
+    const toggle = document.createElement("button");
+    toggle.id = "notes-toggle";
+    toggle.textContent = "📝 My Notes";
+    const panel = document.createElement("div");
+    panel.id = "notes-panel";
+    panel.innerHTML =
+      '<div class="notes-head"><b>My Notes</b><button class="notes-close" aria-label="Close notes">×</button></div>' +
+      '<textarea placeholder="Write anything you want to remember..."></textarea>' +
+      '<div class="notes-hint">Saved automatically. Your notes stay with you on every page.</div>';
+    document.body.append(toggle, panel);
+    const area = panel.querySelector("textarea");
+    try {
+      area.value = localStorage.getItem(notesKey) || "";
+    } catch (e) {}
+    area.addEventListener("input", () => {
+      try {
+        localStorage.setItem(notesKey, area.value);
+      } catch (e) {}
+    });
+    const setOpen = (open) => {
+      panel.style.display = open ? "block" : "none";
+      if (open) area.focus();
+    };
+    toggle.addEventListener("click", () =>
+      setOpen(panel.style.display !== "block"),
+    );
+    panel
+      .querySelector(".notes-close")
+      .addEventListener("click", () => setOpen(false));
+
+    // First-visit tip so readers know about highlighting and notes
+    const tipKey = "macrotrilemma-tip-seen";
+    let seen = false;
+    try {
+      seen = localStorage.getItem(tipKey) === "yes";
+    } catch (e) {}
+    if (!seen) {
+      const tip = document.createElement("div");
+      tip.id = "hl-tip";
+      tip.innerHTML =
+        '<b>Tip:</b> Select any text to <mark class="hl" style="cursor:default; color:#222; padding: 0 2px;">highlight</mark> it, and use the note box as you wish. Both are saved as you go.<br><button>Got it</button>';
+      document.body.append(tip);
+      const dismiss = () => {
+        tip.remove();
+        try {
+          localStorage.setItem(tipKey, "yes");
+        } catch (e) {}
+      };
+      tip.querySelector("button").addEventListener("click", dismiss);
+      toggle.addEventListener("click", dismiss);
+    }
+
+    restore();
   });
-
-  // Notes: one note box shared by all pages, saved in the reader's browser
-  const notesKey = "macrotrilemma-notes";
-  const toggle = document.createElement("button");
-  toggle.id = "notes-toggle"; toggle.textContent = "📝 My Notes";
-  const panel = document.createElement("div");
-  panel.id = "notes-panel";
-  panel.innerHTML =
-    '<div class="notes-head"><b>My Notes</b><button class="notes-close" aria-label="Close notes">×</button></div>' +
-    '<textarea placeholder="Write anything you want to remember..."></textarea>' +
-    '<div class="notes-hint">Saved automatically. Your notes stay with you on every page.</div>';
-  document.body.append(toggle, panel);
-  const area = panel.querySelector("textarea");
-  try { area.value = localStorage.getItem(notesKey) || ""; } catch (e) {}
-  area.addEventListener("input", () => { try { localStorage.setItem(notesKey, area.value); } catch (e) {} });
-  const setOpen = open => { panel.style.display = open ? "block" : "none"; if (open) area.focus(); };
-  toggle.addEventListener("click", () => setOpen(panel.style.display !== "block"));
-  panel.querySelector(".notes-close").addEventListener("click", () => setOpen(false));
-
-  // First-visit tip so readers know about highlighting and notes
-  const tipKey = "macrotrilemma-tip-seen";
-  let seen = false;
-  try { seen = localStorage.getItem(tipKey) === "yes"; } catch (e) {}
-  if (!seen) {
-    const tip = document.createElement("div");
-    tip.id = "hl-tip";
-    tip.innerHTML = '<b>Tip:</b> Select any text to <mark class="hl" style="cursor:default; color:#222; padding: 0 2px;">highlight</mark> it, and use the note box as you wish. Both are saved as you go.<br><button>Got it</button>';
-    document.body.append(tip);
-    const dismiss = () => { tip.remove(); try { localStorage.setItem(tipKey, "yes"); } catch (e) {} };
-    tip.querySelector("button").addEventListener("click", dismiss);
-    toggle.addEventListener("click", dismiss);
-  }
-
-  restore();
-});
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRhdGEgPSAoYXdhaXQgRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3R1cmtleS5jc3ZcIikuY3N2KCkpLm1hcChkID0+ICh7XG4gIGRhdGU6IGQzLnV0Y1BhcnNlKFwiJVktJW1cIikoZC5kYXRlKSxcbiAgcG9saWN5X3JhdGU6ICtkLnBvbGljeV9yYXRlLFxuICBpbmZsYXRpb246ICtkLmluZmxhdGlvbixcbiAgdXNkX3RyeTogK2QudXNkX3RyeSxcbiAgbGlyYV9sb3NzOiArZC5saXJhX2xvc3Ncbn0pKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGltZWxpbmUgPSB7XG4gIGNvbnN0IHN0ZXBzID0gW1xuICAgIHt5ZWFyOiBcIjIwMThcIiwgdGl0bGU6IFwiRGVmZW5kaW5nIHRoZSBsaXJhXCIsIGZyb206IFwiMjAxOC0wNS0wMVwiLCB0bzogXCIyMDE5LTA2LTMwXCIsXG4gICAgIHdhbnRlZDogXCJUbyBzdG9wIGEgc3VkZGVuIGZhbGwgaW4gdGhlIGxpcmEuXCIsXG4gICAgIGRlY2lkZWQ6IFwiUmFpc2VkIGludGVyZXN0IHJhdGVzIHNoYXJwbHksIHRvIDI0JS5cIixcbiAgICAgaGFwcGVuZWQ6IFwiTW9uZXkgc3RvcHBlZCBydXNoaW5nIG91dCBhbmQgdGhlIGxpcmEgc3RlYWRpZWQsIGJ1dCBsb2FucyBiZWNhbWUgZXhwZW5zaXZlIGFuZCB0aGUgZWNvbm9teSBzbG93ZWQuXCIsXG4gICAgIHRyaWxlbW1hOiBcIlR1cmtleSBwcm90ZWN0ZWQgdGhlIGxpcmEgYnkgc2V0dGluZyByYXRlcyB0byBkZWZlbmQgaXQsIGdpdmluZyB1cCBjb250cm9sIG92ZXIgaW50ZXJlc3QgcmF0ZXMuXCIsXG4gICAgIGxvb2s6IHtxOiBcIkxvb2sgYXQgdGhlIGdyZWVuIGxpbmUgaW4gdGhlIGJhbmQuIEFmdGVyIHRoZSByYXRlIGp1bXBlZCB0byAyNCUgaW4gU2VwdGVtYmVyIDIwMTgsIGRpZCB0aGUgbGlyYSdzIGxvc3MgZ2V0IGJpZ2dlciBvciBzbWFsbGVyIG92ZXIgdGhlIGZvbGxvd2luZyBtb250aHM/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJCaWdnZXJcIiwgXCJTbWFsbGVyXCJdLCBhbnN3ZXI6IDEsXG4gICAgICAgICAgICByaWdodDogXCJZZXMuIFRoZSBsaXJhJ3MgbG9zcyBwZWFrZWQgaW4gbGF0ZSAyMDE4LCB0aGVuIGdvdCBzbWFsbGVyIHRocm91Z2ggMjAxOS5cIixcbiAgICAgICAgICAgIHdyb25nOiBcIkxvb2sgYWdhaW46IGFmdGVyIHBlYWtpbmcgaW4gbGF0ZSAyMDE4LCB0aGUgZ3JlZW4gbGluZSBmYWxscyB0aHJvdWdoIDIwMTkuXCJ9fSxcbiAgICB7eWVhcjogXCIyMDIxXCIsIHRpdGxlOiBcIkJldHRpbmcgb24gbG93IHJhdGVzXCIsIGZyb206IFwiMjAyMS0wOC0wMVwiLCB0bzogXCIyMDIxLTEyLTMxXCIsXG4gICAgIHdhbnRlZDogXCJGYXN0ZXIgZ3Jvd3RoIGFuZCBjaGVhcGVyIGxvYW5zLiBUaGUgZ292ZXJubWVudCBhcmd1ZWQgbG93IHJhdGVzIHdvdWxkIGFsc28gYnJpbmcgcHJpY2VzIGRvd24uXCIsXG4gICAgIGRlY2lkZWQ6IFwiQ3V0IHJhdGVzIGZyb20gMTklIHRvIDE0JSwgZXZlbiB0aG91Z2ggcHJpY2VzIHdlcmUgYWxyZWFkeSByaXNpbmcgZmFzdC5cIixcbiAgICAgaGFwcGVuZWQ6IFwiU2F2aW5nIGluIGxpcmEgc3RvcHBlZCBwYXlpbmcgb2ZmLCBwZW9wbGUgc3dpdGNoZWQgdG8gZG9sbGFycywgYW5kIHRoZSBsaXJhIGZlbGwgc2hhcnBseS5cIixcbiAgICAgdHJpbGVtbWE6IFwiVHVya2V5IHVzZWQgaXRzIGNvbnRyb2wgb3ZlciByYXRlcywgc28gdGhlIGN1cnJlbmN5IGhhZCB0byBnaXZlIHdheS5cIixcbiAgICAgbG9vazoge3E6IFwiTG9vayBhdCB0aGUgZ3JlZW4gbGluZSBpbiB0aGUgYmFuZC4gQXMgcmF0ZXMgd2VyZSBjdXQsIGRpZCB0aGUgbGlyYSdzIGxvc3MgZ3JvdyBvciBzaHJpbms/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJHcmV3XCIsIFwiU2hyYW5rXCIsIFwiU3RheWVkIGFib3V0IHRoZSBzYW1lXCJdLCBhbnN3ZXI6IDAsXG4gICAgICAgICAgICByaWdodDogXCJZZXMuIFRoZSBncmVlbiBsaW5lIHJpc2VzIHN0ZWVwbHkgdG93YXJkIHRoZSBlbmQgb2YgMjAyMS5cIixcbiAgICAgICAgICAgIHdyb25nOiBcIkxvb2sgYWdhaW46IHRoZSBncmVlbiBsaW5lIGNsaW1icyBzdGVlcGx5IHRvd2FyZCB0aGUgZW5kIG9mIHRoZSBiYW5kLlwifX0sXG4gICAge3llYXI6IFwiTGF0ZSAyMDIxXCIsIHRpdGxlOiBcIkEgd29ya2Fyb3VuZFwiLCBmcm9tOiBcIjIwMjEtMTItMDFcIiwgdG86IFwiMjAyMi0wMy0zMVwiLFxuICAgICB3YW50ZWQ6IFwiVG8gc3RvcCB0aGUgbGlyYSdzIGZhbGwgd2l0aG91dCByYWlzaW5nIHJhdGVzLlwiLFxuICAgICBkZWNpZGVkOiBcIkxhdW5jaGVkIGEgPHNwYW4gY2xhc3M9J3Rlcm0nIHRhYmluZGV4PScwJyBkYXRhLWRlZj0nQSAyMDIxIFR1cmtpc2ggcHJvZ3JhbSwga25vd24gYXMgS0tNLCB0aGF0IHBhaWQgc2F2ZXJzIGV4dHJhIGlmIHRoZSBsaXJhIGZlbGwsIHNvIHRoZXkgd291bGQga2VlcCB0aGVpciBtb25leSBpbiBsaXJhLic+c2F2aW5ncyBwcm90ZWN0aW9uIHNjaGVtZTwvc3Bhbj4sIHByb21pc2luZyB0byBjb3ZlciBzYXZlcnMnIGxvc3NlcyBpZiB0aGUgbGlyYSBmZWxsLlwiLFxuICAgICBoYXBwZW5lZDogXCJUaGUgbGlyYSBzdGVhZGllZCBmb3IgYSB3aGlsZSwgYnV0IHRoZSBwcm9taXNlIGJlY2FtZSB2ZXJ5IGV4cGVuc2l2ZS5cIixcbiAgICAgdHJpbGVtbWE6IFwiQW4gYXR0ZW1wdCB0byBoYXZlIGFsbCB0aHJlZSBnb2FscyBhdCBvbmNlLCB3aGljaCB0aGUgdHJpbGVtbWEgc2F5cyBjYW4ndCBsYXN0LlwiLFxuICAgICBsb29rOiB7cTogXCJMb29rIGF0IHRoZSByZWQgbGluZSBpbiB0aGUgYmFuZC4gQWZ0ZXIgdGhlIHNhdmluZ3Mgc2NoZW1lIHN0YXJ0ZWQsIGRpZCBwcmljZXMgc3RvcCByaXNpbmc/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJZZXMsIHByaWNlcyBzdG9wcGVkIHJpc2luZ1wiLCBcIk5vLCBwcmljZXMga2VwdCByaXNpbmdcIl0sIGFuc3dlcjogMSxcbiAgICAgICAgICAgIHJpZ2h0OiBcIlJpZ2h0LiBUaGUgcmVkIGxpbmUga2VlcHMgY2xpbWJpbmcgdGhyb3VnaCBlYXJseSAyMDIyLlwiLFxuICAgICAgICAgICAgd3Jvbmc6IFwiTG9vayBhZ2FpbjogdGhlIHJlZCBsaW5lIGtlZXBzIGNsaW1iaW5nIHRocm91Z2ggdGhlIGJhbmQuXCJ9fSxcbiAgICB7eWVhcjogXCIyMDIyXCIsIHRpdGxlOiBcIlRoZSBjb3N0XCIsIGZyb206IFwiMjAyMi0wMS0wMVwiLCB0bzogXCIyMDIyLTEyLTMxXCIsXG4gICAgIHdhbnRlZDogXCJUbyBrZWVwIGdyb3d0aCBnb2luZyB3aXRoIGxvdyByYXRlcy5cIixcbiAgICAgZGVjaWRlZDogXCJLZXB0IGN1dHRpbmcgcmF0ZXMsIGRvd24gdG8gOSUuXCIsXG4gICAgIGhhcHBlbmVkOiBcIlByaWNlcyByb3NlIG92ZXIgODAlIGluIGEgeWVhciwgc28gc2F2aW5ncyBhbmQgd2FnZXMgYm91Z2h0IG11Y2ggbGVzcy5cIixcbiAgICAgdHJpbGVtbWE6IFwiQSB3ZWFrZXIgbGlyYSBtYWRlIGltcG9ydHMgcHJpY2llciwgcHVzaGluZyBwcmljZXMgZXZlbiBoaWdoZXI6IHRoZSBjb3N0IG9mIGdpdmluZyB1cCBhIHN0YWJsZSBjdXJyZW5jeS5cIixcbiAgICAgbG9vazoge3E6IFwiQ29tcGFyZSB0aGUgYmx1ZSBsaW5lIChpbnRlcmVzdCByYXRlKSBhbmQgdGhlIHJlZCBsaW5lIChpbmZsYXRpb24pIGluIHRoZSBiYW5kLiBXaGljaCB3YXMgaGlnaGVyP1wiLFxuICAgICAgICAgICAgb3B0aW9uczogW1wiVGhlIGludGVyZXN0IHJhdGVcIiwgXCJJbmZsYXRpb25cIl0sIGFuc3dlcjogMSxcbiAgICAgICAgICAgIHJpZ2h0OiBcIlllcy4gUmF0ZXMgc3RheWVkIGJldHdlZW4gOSUgYW5kIDE0JSwgd2hpbGUgaW5mbGF0aW9uIGNsaW1iZWQgcGFzdCA4MCUuIFNhdmluZyBpbiBsaXJhIGxvc3QgbW9uZXkuXCIsXG4gICAgICAgICAgICB3cm9uZzogXCJMb29rIGFnYWluOiB0aGUgcmVkIGxpbmUgaXMgZmFyIGFib3ZlIHRoZSBibHVlIGxpbmUgdGhyb3VnaG91dCAyMDIyLlwifX0sXG4gICAge3llYXI6IFwiMjAyMyBvbndhcmRcIiwgdGl0bGU6IFwiQ2hhbmdpbmcgY291cnNlXCIsIGZyb206IFwiMjAyMy0wNS0wMVwiLCB0bzogXCIyMDI2LTExLTMwXCIsXG4gICAgIHdhbnRlZDogXCJUbyBicmluZyBwcmljZXMgdW5kZXIgY29udHJvbCBhbmQgcmVidWlsZCB0cnVzdCBpbiB0aGUgbGlyYS5cIixcbiAgICAgZGVjaWRlZDogXCJBIG5ldyBlY29ub21pYyB0ZWFtIHJhaXNlZCByYXRlcyBzaGFycGx5LCBldmVudHVhbGx5IHRvIDUwJS5cIixcbiAgICAgaGFwcGVuZWQ6IFwiVGhlIGxpcmEga2VwdCBmYWxsaW5nLCBidXQgbW9yZSBzbG93bHksIGFuZCBpbmZsYXRpb24gY2FtZSBkb3duLlwiLFxuICAgICB0cmlsZW1tYTogXCJUdXJrZXkgd2VudCBiYWNrIHRvIHVzaW5nIHJhdGVzIHRvIHByb3RlY3QgaXRzIGN1cnJlbmN5LiBJdCB3b3JrcywgYnV0IHNsb3dseS5cIixcbiAgICAgbG9vazoge3E6IFwiTG9vayBhdCB0aGUgZ3JlZW4gbGluZSBmcm9tIDIwMjQgb253YXJkLiBJcyB0aGUgbGlyYSdzIGxvc3MgZ3Jvd2luZywgc2hyaW5raW5nLCBvciBzdGF5aW5nIGhpZ2g/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJHcm93aW5nXCIsIFwiU2hyaW5raW5nLCB0aGVuIGxldmVsaW5nIG9mZlwiLCBcIlN0YXlpbmcgaGlnaFwiXSwgYW5zd2VyOiAxLFxuICAgICAgICAgICAgcmlnaHQ6IFwiWWVzLiBUaGUgZ3JlZW4gbGluZSBmYWxscyBkdXJpbmcgMjAyNCwgdGhlbiBsZXZlbHMgb2ZmIG11Y2ggbG93ZXIuIFRoZSBsaXJhIGlzIHN0aWxsIGxvc2luZyB2YWx1ZSwgYnV0IG1vcmUgc2xvd2x5LlwiLFxuICAgICAgICAgICAgd3Jvbmc6IFwiTG9vayBhZ2FpbjogZnJvbSAyMDI0LCB0aGUgZ3JlZW4gbGluZSBkcm9wcyBhbmQgdGhlbiBmbGF0dGVucyBvdXQgYXQgYSBsb3dlciBsZXZlbC5cIn19XG4gIF0ubWFwKHMgPT4gKHsuLi5zLCBmcm9tOiBuZXcgRGF0ZShzLmZyb20pLCB0bzogbmV3IERhdGUocy50byl9KSk7XG5cbiAgY29uc3Qgc3BlY3MgPSBbXG4gICAge2tleTogXCJwb2xpY3lfcmF0ZVwiLCBsYWJlbDogXCJQb2xpY3kgcmF0ZVwiLCB0aXRsZTogXCJQb2xpY3kgcmF0ZSAoJSlcIiwgY29sb3I6IFwiIzFmNGU3OVwiLCBjdXJ2ZTogXCJzdGVwLWFmdGVyXCIsIGZtdDogdiA9PiB2ICsgXCIlXCIsXG4gICAgIG5vdGU6IFwiVGhlIGludGVyZXN0IHJhdGUgc2V0IGJ5IFR1cmtleSdzIGNlbnRyYWwgYmFuazogaXRzIG1haW4gdG9vbCBmb3Igc3RlZXJpbmcgdGhlIGVjb25vbXkuXCJ9LFxuICAgIHtrZXk6IFwiaW5mbGF0aW9uXCIsIGxhYmVsOiBcIkluZmxhdGlvblwiLCB0aXRsZTogXCJJbmZsYXRpb24sIGFubnVhbCAoJSlcIiwgY29sb3I6IFwiI2MwMzkyYlwiLCBjdXJ2ZTogXCJsaW5lYXJcIiwgZm10OiB2ID0+IHYudG9GaXhlZCgxKSArIFwiJVwiLFxuICAgICBub3RlOiBcIkhvdyBmYXN0IHByaWNlcyBhcmUgcmlzaW5nLiBDb21wYXJlIGl0IHdpdGggdGhlIHBvbGljeSByYXRlOiB3aGVuIGluZmxhdGlvbiBpcyBoaWdoZXIsIHNhdmluZyBpbiBsaXJhIGxvc2VzIG1vbmV5LlwifSxcbiAgICB7a2V5OiBcImxpcmFfbG9zc1wiLCBsYWJlbDogXCJMaXJhJ3MgbG9zcyBpbiB2YWx1ZSwgcGFzdCB5ZWFyXCIsIHRpdGxlOiBcIkxpcmEncyBsb3NzIGluIHZhbHVlIGFnYWluc3QgdGhlIGRvbGxhciwgcGFzdCB5ZWFyICglKVwiLCBjb2xvcjogXCIjMmU4YjU3XCIsIGN1cnZlOiBcImxpbmVhclwiLCBmbXQ6IHYgPT4gdi50b0ZpeGVkKDEpICsgXCIlXCIsXG4gICAgIG5vdGU6IFwiSG93IG11Y2ggdmFsdWUgdGhlIGxpcmEgbG9zdCBhZ2FpbnN0IHRoZSBVUyBkb2xsYXIgb3ZlciB0aGUgcGFzdCB5ZWFyLiBIaWdoZXIgbWVhbnMgdGhlIGxpcmEgaXMgZmFsbGluZyBmYXN0ZXIuXCJ9XG4gIF07XG4gIGNvbnN0IG5zID0gXCJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Z1wiO1xuICBjb25zdCB3cmFwID0gaHRtbGA8ZGl2IHN0eWxlPVwicG9zaXRpb246IHJlbGF0aXZlO1wiPjwvZGl2PmA7XG4gIGNvbnN0IHRpcCA9IGh0bWxgPGRpdiBzdHlsZT1cInBvc2l0aW9uOiBhYnNvbHV0ZTsgZGlzcGxheTogbm9uZTsgcG9pbnRlci1ldmVudHM6IG5vbmU7IGJhY2tncm91bmQ6IHdoaXRlOyBib3JkZXI6IDFweCBzb2xpZCAjY2NjOyBib3JkZXItcmFkaXVzOiA2cHg7IHBhZGRpbmc6IDZweCAxMHB4OyBmb250OiAxM3B4IHNhbnMtc2VyaWY7IGJveC1zaGFkb3c6IDAgMnB4IDZweCByZ2JhKDAsMCwwLDAuMTUpOyB3aGl0ZS1zcGFjZTogbm93cmFwOyB6LWluZGV4OiAxMDtcIj48L2Rpdj5gO1xuXG4gIC8vIERyYXcgdGhlIHRocmVlIGNoYXJ0cywgZWFjaCB3aXRoIGEgc2hhZGVkIGJhbmQgKGZvciB0aGUgY3VycmVudCBzdGVwKSwgYSBob3ZlciBsaW5lIGFuZCBhIGRvdFxuICBjb25zdCBjaGFydHMgPSBzcGVjcy5tYXAocyA9PiB7XG4gICAgY29uc3Qgc3ZnID0gUGxvdC5wbG90KHtcbiAgICAgIHdpZHRoLCBoZWlnaHQ6IDE2MCwgbWFyZ2luTGVmdDogNTUsIG1hcmdpblRvcDogMjAsXG4gICAgICB4OiB7dHlwZTogXCJ1dGNcIiwgZG9tYWluOiBkMy5leHRlbnQoZGF0YSwgZCA9PiBkLmRhdGUpLCBsYWJlbDogbnVsbH0sXG4gICAgICB5OiB7bGFiZWw6IG51bGwsIGdyaWQ6IHRydWV9LFxuICAgICAgbWFya3M6IFtcbiAgICAgICAgUGxvdC5ydWxlWShbMF0pLFxuICAgICAgICBQbG90LmxpbmVZKGRhdGEsIHt4OiBcImRhdGVcIiwgeTogcy5rZXksIHN0cm9rZTogcy5jb2xvciwgc3Ryb2tlV2lkdGg6IDIsIGN1cnZlOiBzLmN1cnZlfSlcbiAgICAgIF1cbiAgICB9KTtcbiAgICBjb25zdCB4ID0gc3ZnLnNjYWxlKFwieFwiKSwgeSA9IHN2Zy5zY2FsZShcInlcIik7XG4gICAgY29uc3QgdG9wID0gTWF0aC5taW4oLi4ueS5yYW5nZSksIGJvdHRvbSA9IE1hdGgubWF4KC4uLnkucmFuZ2UpO1xuICAgIGNvbnN0IGJhbmQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50TlMobnMsIFwicmVjdFwiKTtcbiAgICBiYW5kLnNldEF0dHJpYnV0ZShcInlcIiwgdG9wKTtcbiAgICBiYW5kLnNldEF0dHJpYnV0ZShcImhlaWdodFwiLCBib3R0b20gLSB0b3ApO1xuICAgIGJhbmQuc2V0QXR0cmlidXRlKFwiZmlsbFwiLCBcIiNmMmM5NGNcIik7XG4gICAgYmFuZC5zZXRBdHRyaWJ1dGUoXCJmaWxsLW9wYWNpdHlcIiwgMC4yNSk7XG4gICAgc3ZnLmluc2VydEJlZm9yZShiYW5kLCBzdmcuZmlyc3RDaGlsZC5uZXh0U2libGluZyk7XG4gICAgY29uc3QgbGluZSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUyhucywgXCJsaW5lXCIpO1xuICAgIGxpbmUuc2V0QXR0cmlidXRlKFwic3Ryb2tlXCIsIFwiIzU1NVwiKTtcbiAgICBsaW5lLnNldEF0dHJpYnV0ZShcInN0cm9rZS1kYXNoYXJyYXlcIiwgXCIzLDNcIik7XG4gICAgbGluZS5zZXRBdHRyaWJ1dGUoXCJ5MVwiLCB0b3ApO1xuICAgIGxpbmUuc2V0QXR0cmlidXRlKFwieTJcIiwgYm90dG9tKTtcbiAgICBjb25zdCBkb3QgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50TlMobnMsIFwiY2lyY2xlXCIpO1xuICAgIGRvdC5zZXRBdHRyaWJ1dGUoXCJyXCIsIDQpO1xuICAgIGRvdC5zZXRBdHRyaWJ1dGUoXCJmaWxsXCIsIHMuY29sb3IpO1xuICAgIGxpbmUuc3R5bGUuZGlzcGxheSA9IGRvdC5zdHlsZS5kaXNwbGF5ID0gXCJub25lXCI7XG4gICAgc3ZnLmFwcGVuZChsaW5lLCBkb3QpO1xuICAgIHdyYXAuYXBwZW5kKGh0bWxgPGRpdiBzdHlsZT1cImZvbnQ6IDEzcHgvMS40IHNhbnMtc2VyaWY7IGNvbG9yOiAjNTU1OyBtYXJnaW46IDE0cHggMCAwIDA7XCI+PGIgc3R5bGU9XCJjb2xvcjogIzIyMjtcIj4ke3MudGl0bGV9PC9iPjxicj4ke3Mubm90ZX08L2Rpdj5gKTtcbiAgICB3cmFwLmFwcGVuZChzdmcpO1xuICAgIHJldHVybiB7cywgc3ZnLCB4LCB5LCBiYW5kLCBsaW5lLCBkb3R9O1xuICB9KTtcbiAgd3JhcC5hcHBlbmQodGlwKTtcblxuICAvLyBIb3Zlcjogc2hvdyBhbGwgdGhyZWUgdmFsdWVzIGZvciB0aGUgbmVhcmVzdCBtb250aFxuICBjb25zdCBiaXNlY3QgPSBkMy5iaXNlY3RvcihkID0+IGQuZGF0ZSkuY2VudGVyO1xuICBmdW5jdGlvbiBzaG93KGV2ZW50LCBzdmcpIHtcbiAgICBjb25zdCByZWN0ID0gc3ZnLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO1xuICAgIGNvbnN0IHB4ID0gKGV2ZW50LmNsaWVudFggLSByZWN0LmxlZnQpICogKHN2Zy52aWV3Qm94LmJhc2VWYWwud2lkdGggLyByZWN0LndpZHRoKTtcbiAgICBjb25zdCBkID0gZGF0YVtiaXNlY3QoZGF0YSwgY2hhcnRzWzBdLnguaW52ZXJ0KHB4KSldO1xuICAgIGNvbnN0IGN4ID0gY2hhcnRzWzBdLnguYXBwbHkoZC5kYXRlKTtcbiAgICBmb3IgKGNvbnN0IGMgb2YgY2hhcnRzKSB7XG4gICAgICBjLmxpbmUuc2V0QXR0cmlidXRlKFwieDFcIiwgY3gpO1xuICAgICAgYy5saW5lLnNldEF0dHJpYnV0ZShcIngyXCIsIGN4KTtcbiAgICAgIGMuZG90LnNldEF0dHJpYnV0ZShcImN4XCIsIGN4KTtcbiAgICAgIGMuZG90LnNldEF0dHJpYnV0ZShcImN5XCIsIGMueS5hcHBseShkW2Mucy5rZXldKSk7XG4gICAgICBjLmxpbmUuc3R5bGUuZGlzcGxheSA9IGMuZG90LnN0eWxlLmRpc3BsYXkgPSBudWxsO1xuICAgIH1cbiAgICB0aXAuaW5uZXJIVE1MID0gYDxiPiR7ZDMudXRjRm9ybWF0KFwiJUIgJVlcIikoZC5kYXRlKX08L2I+PGJyPmAgK1xuICAgICAgY2hhcnRzLm1hcChjID0+IGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7Yy5zLmNvbG9yfVwiPuKXjzwvc3Bhbj4gJHtjLnMubGFiZWx9OiA8Yj4ke2Mucy5mbXQoZFtjLnMua2V5XSl9PC9iPmApLmpvaW4oXCI8YnI+XCIpO1xuICAgIGNvbnN0IHcgPSB3cmFwLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO1xuICAgIGNvbnN0IGxlZnQgPSBldmVudC5jbGllbnRYIC0gdy5sZWZ0O1xuICAgIHRpcC5zdHlsZS5kaXNwbGF5ID0gXCJibG9ja1wiO1xuICAgIHRpcC5zdHlsZS5sZWZ0ID0gKGxlZnQgPiB3LndpZHRoIC8gMiA/IGxlZnQgLSB0aXAub2Zmc2V0V2lkdGggLSAxMiA6IGxlZnQgKyAxMikgKyBcInB4XCI7XG4gICAgdGlwLnN0eWxlLnRvcCA9IChldmVudC5jbGllbnRZIC0gdy50b3AgKyAxMikgKyBcInB4XCI7XG4gIH1cbiAgZnVuY3Rpb24gaGlkZSgpIHtcbiAgICBmb3IgKGNvbnN0IGMgb2YgY2hhcnRzKSBjLmxpbmUuc3R5bGUuZGlzcGxheSA9IGMuZG90LnN0eWxlLmRpc3BsYXkgPSBcIm5vbmVcIjtcbiAgICB0aXAuc3R5bGUuZGlzcGxheSA9IFwibm9uZVwiO1xuICB9XG4gIGZvciAoY29uc3QgYyBvZiBjaGFydHMpIHtcbiAgICBjLnN2Zy5hZGRFdmVudExpc3RlbmVyKFwicG9pbnRlcm1vdmVcIiwgZSA9PiBzaG93KGUsIGMuc3ZnKSk7XG4gICAgYy5zdmcuYWRkRXZlbnRMaXN0ZW5lcihcInBvaW50ZXJsZWF2ZVwiLCBoaWRlKTtcbiAgfVxuXG4gIC8vIFRoZSBzdG9yeSBjYXJkIHdpdGggQmFjayAvIE5leHRcbiAgY29uc3QgY2FyZCA9IGh0bWxgPGRpdiBzdHlsZT1cIm1hcmdpbi10b3A6IDEycHg7IHBhZGRpbmc6IDE0cHggMTZweDsgYm9yZGVyLWxlZnQ6IDRweCBzb2xpZCAjZjJjOTRjOyBiYWNrZ3JvdW5kOiAjZmJmYWY1OyBib3JkZXItcmFkaXVzOiA0cHg7IGZvbnQ6IDE1cHgvMS41IHNhbnMtc2VyaWY7XCI+PC9kaXY+YDtcbiAgY29uc3QgbmF2ID0gaHRtbGA8ZGl2IHN0eWxlPVwiZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBtYXJnaW4tdG9wOiAxMHB4OyBmb250OiAxNHB4IHNhbnMtc2VyaWY7XCI+PC9kaXY+YDtcbiAgY29uc3QgYnRuU3R5bGUgPSBcImZvbnQ6IDE0cHggc2Fucy1zZXJpZjsgcGFkZGluZzogNnB4IDE0cHg7IGJvcmRlcjogMXB4IHNvbGlkICMzMzM7IGJvcmRlci1yYWRpdXM6IDE2cHg7IGJhY2tncm91bmQ6IHdoaXRlOyBjb2xvcjogIzIyMjsgY3Vyc29yOiBwb2ludGVyO1wiO1xuICBjb25zdCBiYWNrID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImJ1dHRvblwiKTsgYmFjay50ZXh0Q29udGVudCA9IFwi4oaQIEJhY2tcIjsgYmFjay5zdHlsZS5jc3NUZXh0ID0gYnRuU3R5bGU7XG4gIGNvbnN0IG5leHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiYnV0dG9uXCIpOyBuZXh0LnRleHRDb250ZW50ID0gXCJOZXh0IOKGklwiOyBuZXh0LnN0eWxlLmNzc1RleHQgPSBidG5TdHlsZTtcbiAgY29uc3QgY291bnRlciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJzcGFuXCIpOyBjb3VudGVyLnN0eWxlLmNvbG9yID0gXCIjNjY2XCI7XG4gIG5hdi5hcHBlbmQoYmFjaywgY291bnRlciwgbmV4dCk7XG5cbiAgbGV0IGkgPSAwO1xuICBmdW5jdGlvbiByZW5kZXIoKSB7XG4gICAgY29uc3QgcyA9IHN0ZXBzW2ldO1xuICAgIGZvciAoY29uc3QgYyBvZiBjaGFydHMpIHtcbiAgICAgIGNvbnN0IHgwID0gYy54LmFwcGx5KHMuZnJvbSksIHgxID0gYy54LmFwcGx5KHMudG8pO1xuICAgICAgYy5iYW5kLnNldEF0dHJpYnV0ZShcInhcIiwgeDApO1xuICAgICAgYy5iYW5kLnNldEF0dHJpYnV0ZShcIndpZHRoXCIsIE1hdGgubWF4KDIsIHgxIC0geDApKTtcbiAgICB9XG4gICAgY2FyZC5pbm5lckhUTUwgPVxuICAgICAgYDxkaXYgc3R5bGU9XCJjb2xvcjojOGE2ZDAwOyBmb250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOyBsZXR0ZXItc3BhY2luZzogMC4wNGVtO1wiPiR7cy55ZWFyfTwvZGl2PmAgK1xuICAgICAgYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDE4cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBtYXJnaW4tYm90dG9tOiA4cHg7XCI+JHtzLnRpdGxlfTwvZGl2PmAgK1xuICAgICAgYDxkaXY+PGI+V2hhdCBUdXJrZXkgd2FudGVkOjwvYj4gJHtzLndhbnRlZH08L2Rpdj5gICtcbiAgICAgIGA8ZGl2PjxiPldoYXQgaXQgZGVjaWRlZDo8L2I+ICR7cy5kZWNpZGVkfTwvZGl2PmAgK1xuICAgICAgYDxkaXYgc3R5bGU9XCJtYXJnaW4tdG9wOiAxMHB4OyBwYWRkaW5nOiAxMHB4IDEycHg7IGJhY2tncm91bmQ6IHdoaXRlOyBib3JkZXI6IDFweCBzb2xpZCAjZTVlMGNjOyBib3JkZXItcmFkaXVzOiA2cHg7XCI+PGI+TG9vayBhdCB0aGUgY2hhcnRzOjwvYj4gJHtzLmxvb2sucX08L2Rpdj5gO1xuXG4gICAgLy8gQW5zd2VyIGJ1dHRvbnM6IHBpY2tpbmcgb25lIHNob3dzIGZlZWRiYWNrLCB0aGVuIHRoZSByZXN0IG9mIHRoZSBzdGVwXG4gICAgY29uc3Qgb3B0cyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG4gICAgb3B0cy5zdHlsZS5jc3NUZXh0ID0gXCJkaXNwbGF5OiBmbGV4OyBmbGV4LXdyYXA6IHdyYXA7IGdhcDogOHB4OyBtYXJnaW4tdG9wOiA4cHg7XCI7XG4gICAgY29uc3QgcmV2ZWFsID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImRpdlwiKTtcbiAgICBzLmxvb2sub3B0aW9ucy5mb3JFYWNoKChsYWJlbCwgaykgPT4ge1xuICAgICAgY29uc3QgYiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJidXR0b25cIik7XG4gICAgICBiLnRleHRDb250ZW50ID0gbGFiZWw7XG4gICAgICBiLnN0eWxlLmNzc1RleHQgPSBidG5TdHlsZTtcbiAgICAgIGIub25jbGljayA9ICgpID0+IHtcbiAgICAgICAgY29uc3QgcmlnaHQgPSBrID09PSBzLmxvb2suYW5zd2VyO1xuICAgICAgICBmb3IgKGNvbnN0IG90aGVyIG9mIG9wdHMuY2hpbGRyZW4pIHsgb3RoZXIuZGlzYWJsZWQgPSB0cnVlOyBvdGhlci5zdHlsZS5jdXJzb3IgPSBcImRlZmF1bHRcIjsgb3RoZXIuc3R5bGUub3BhY2l0eSA9IDAuNTsgfVxuICAgICAgICBiLnN0eWxlLm9wYWNpdHkgPSAxO1xuICAgICAgICBiLnN0eWxlLmJhY2tncm91bmQgPSByaWdodCA/IFwiIzJlN2QzMlwiIDogXCIjYzAzOTJiXCI7XG4gICAgICAgIGIuc3R5bGUuY29sb3IgPSBcIndoaXRlXCI7XG4gICAgICAgIHJldmVhbC5pbm5lckhUTUwgPVxuICAgICAgICAgIGA8ZGl2IHN0eWxlPVwibWFyZ2luLXRvcDogMTBweDsgY29sb3I6ICR7cmlnaHQgPyBcIiMyZTdkMzJcIiA6IFwiI2EzM1wifTtcIj4ke3JpZ2h0ID8gcy5sb29rLnJpZ2h0IDogcy5sb29rLndyb25nfTwvZGl2PmAgK1xuICAgICAgICAgIGA8ZGl2IHN0eWxlPVwibWFyZ2luLXRvcDogMTBweDtcIj48Yj5XaGF0IGhhcHBlbmVkOjwvYj4gJHtzLmhhcHBlbmVkfTwvZGl2PmAgK1xuICAgICAgICAgIGA8ZGl2IHN0eWxlPVwibWFyZ2luLXRvcDogOHB4OyBwYWRkaW5nLXRvcDogOHB4OyBib3JkZXItdG9wOiAxcHggc29saWQgI2U1ZTBjYztcIj48Yj5XaGF0IHRoZSB0cmlsZW1tYSBzYXlzOjwvYj4gJHtzLnRyaWxlbW1hfTwvZGl2PmA7XG4gICAgICB9O1xuICAgICAgb3B0cy5hcHBlbmQoYik7XG4gICAgfSk7XG4gICAgY2FyZC5hcHBlbmQob3B0cywgcmV2ZWFsKTtcbiAgICBjb3VudGVyLnRleHRDb250ZW50ID0gYFN0ZXAgJHtpICsgMX0gb2YgJHtzdGVwcy5sZW5ndGh9YDtcbiAgICBiYWNrLmRpc2FibGVkID0gaSA9PT0gMDsgYmFjay5zdHlsZS5vcGFjaXR5ID0gaSA9PT0gMCA/IDAuMzUgOiAxO1xuICAgIG5leHQuZGlzYWJsZWQgPSBpID09PSBzdGVwcy5sZW5ndGggLSAxOyBuZXh0LnN0eWxlLm9wYWNpdHkgPSBpID09PSBzdGVwcy5sZW5ndGggLSAxID8gMC4zNSA6IDE7XG4gIH1cbiAgYmFjay5vbmNsaWNrID0gKCkgPT4geyBpZiAoaSA+IDApIHsgaS0tOyByZW5kZXIoKTsgfSB9O1xuICBuZXh0Lm9uY2xpY2sgPSAoKSA9PiB7IGlmIChpIDwgc3RlcHMubGVuZ3RoIC0gMSkgeyBpKys7IHJlbmRlcigpOyB9IH07XG4gIHJlbmRlcigpO1xuXG4gIHJldHVybiBodG1sYDxkaXY+JHt3cmFwfSR7bmF2fSR7Y2FyZH08L2Rpdj5gO1xufVxuIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImRhdGEgPSAoYXdhaXQgRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3R1cmtleS5jc3ZcIikuY3N2KCkpLm1hcChkID0+ICh7XG4gIGRhdGU6IGQzLnV0Y1BhcnNlKFwiJVktJW1cIikoZC5kYXRlKSxcbiAgcG9saWN5X3JhdGU6ICtkLnBvbGljeV9yYXRlLFxuICBpbmZsYXRpb246ICtkLmluZmxhdGlvbixcbiAgdXNkX3RyeTogK2QudXNkX3RyeSxcbiAgbGlyYV9sb3NzOiArZC5saXJhX2xvc3Ncbn0pKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGltZWxpbmUgPSB7XG4gIGNvbnN0IHN0ZXBzID0gW1xuICAgIHt5ZWFyOiBcIjIwMThcIiwgdGl0bGU6IFwiRGVmZW5kaW5nIHRoZSBsaXJhXCIsIGZyb206IFwiMjAxOC0wNS0wMVwiLCB0bzogXCIyMDE5LTA2LTMwXCIsXG4gICAgIHdhbnRlZDogXCJUbyBzdG9wIGEgc3VkZGVuIGZhbGwgaW4gdGhlIGxpcmEuXCIsXG4gICAgIGRlY2lkZWQ6IFwiUmFpc2VkIGludGVyZXN0IHJhdGVzIHNoYXJwbHksIHRvIDI0JS5cIixcbiAgICAgaGFwcGVuZWQ6IFwiTW9uZXkgc3RvcHBlZCBydXNoaW5nIG91dCBhbmQgdGhlIGxpcmEgc3RlYWRpZWQsIGJ1dCBsb2FucyBiZWNhbWUgZXhwZW5zaXZlIGFuZCB0aGUgZWNvbm9teSBzbG93ZWQuXCIsXG4gICAgIHRyaWxlbW1hOiBcIlR1cmtleSBwcm90ZWN0ZWQgdGhlIGxpcmEgYnkgc2V0dGluZyByYXRlcyB0byBkZWZlbmQgaXQsIGdpdmluZyB1cCBjb250cm9sIG92ZXIgaW50ZXJlc3QgcmF0ZXMuXCIsXG4gICAgIGxvb2s6IHtxOiBcIkxvb2sgYXQgdGhlIGdyZWVuIGxpbmUgaW4gdGhlIGJhbmQuIEFmdGVyIHRoZSByYXRlIGp1bXBlZCB0byAyNCUgaW4gU2VwdGVtYmVyIDIwMTgsIGRpZCB0aGUgbGlyYSdzIGxvc3MgZ2V0IGJpZ2dlciBvciBzbWFsbGVyIG92ZXIgdGhlIGZvbGxvd2luZyBtb250aHM/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJCaWdnZXJcIiwgXCJTbWFsbGVyXCJdLCBhbnN3ZXI6IDEsXG4gICAgICAgICAgICByaWdodDogXCJZZXMuIFRoZSBsaXJhJ3MgbG9zcyBwZWFrZWQgaW4gbGF0ZSAyMDE4LCB0aGVuIGdvdCBzbWFsbGVyIHRocm91Z2ggMjAxOS5cIixcbiAgICAgICAgICAgIHdyb25nOiBcIkxvb2sgYWdhaW46IGFmdGVyIHBlYWtpbmcgaW4gbGF0ZSAyMDE4LCB0aGUgZ3JlZW4gbGluZSBmYWxscyB0aHJvdWdoIDIwMTkuXCJ9fSxcbiAgICB7eWVhcjogXCIyMDIxXCIsIHRpdGxlOiBcIkJldHRpbmcgb24gbG93IHJhdGVzXCIsIGZyb206IFwiMjAyMS0wOC0wMVwiLCB0bzogXCIyMDIxLTEyLTMxXCIsXG4gICAgIHdhbnRlZDogXCJGYXN0ZXIgZ3Jvd3RoIGFuZCBjaGVhcGVyIGxvYW5zLiBUaGUgZ292ZXJubWVudCBhcmd1ZWQgbG93IHJhdGVzIHdvdWxkIGFsc28gYnJpbmcgcHJpY2VzIGRvd24uXCIsXG4gICAgIGRlY2lkZWQ6IFwiQ3V0IHJhdGVzIGZyb20gMTklIHRvIDE0JSwgZXZlbiB0aG91Z2ggcHJpY2VzIHdlcmUgYWxyZWFkeSByaXNpbmcgZmFzdC5cIixcbiAgICAgaGFwcGVuZWQ6IFwiU2F2aW5nIGluIGxpcmEgc3RvcHBlZCBwYXlpbmcgb2ZmLCBwZW9wbGUgc3dpdGNoZWQgdG8gZG9sbGFycywgYW5kIHRoZSBsaXJhIGZlbGwgc2hhcnBseS5cIixcbiAgICAgdHJpbGVtbWE6IFwiVHVya2V5IHVzZWQgaXRzIGNvbnRyb2wgb3ZlciByYXRlcywgc28gdGhlIGN1cnJlbmN5IGhhZCB0byBnaXZlIHdheS5cIixcbiAgICAgbG9vazoge3E6IFwiTG9vayBhdCB0aGUgZ3JlZW4gbGluZSBpbiB0aGUgYmFuZC4gQXMgcmF0ZXMgd2VyZSBjdXQsIGRpZCB0aGUgbGlyYSdzIGxvc3MgZ3JvdyBvciBzaHJpbms/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJHcmV3XCIsIFwiU2hyYW5rXCIsIFwiU3RheWVkIGFib3V0IHRoZSBzYW1lXCJdLCBhbnN3ZXI6IDAsXG4gICAgICAgICAgICByaWdodDogXCJZZXMuIFRoZSBncmVlbiBsaW5lIHJpc2VzIHN0ZWVwbHkgdG93YXJkIHRoZSBlbmQgb2YgMjAyMS5cIixcbiAgICAgICAgICAgIHdyb25nOiBcIkxvb2sgYWdhaW46IHRoZSBncmVlbiBsaW5lIGNsaW1icyBzdGVlcGx5IHRvd2FyZCB0aGUgZW5kIG9mIHRoZSBiYW5kLlwifX0sXG4gICAge3llYXI6IFwiTGF0ZSAyMDIxXCIsIHRpdGxlOiBcIkEgd29ya2Fyb3VuZFwiLCBmcm9tOiBcIjIwMjEtMTItMDFcIiwgdG86IFwiMjAyMi0wMy0zMVwiLFxuICAgICB3YW50ZWQ6IFwiVG8gc3RvcCB0aGUgbGlyYSdzIGZhbGwgd2l0aG91dCByYWlzaW5nIHJhdGVzLlwiLFxuICAgICBkZWNpZGVkOiBcIkxhdW5jaGVkIGEgPHNwYW4gY2xhc3M9J3Rlcm0nIHRhYmluZGV4PScwJyBkYXRhLWRlZj0nQSAyMDIxIFR1cmtpc2ggcHJvZ3JhbSwga25vd24gYXMgS0tNLCB0aGF0IHBhaWQgc2F2ZXJzIGV4dHJhIGlmIHRoZSBsaXJhIGZlbGwsIHNvIHRoZXkgd291bGQga2VlcCB0aGVpciBtb25leSBpbiBsaXJhLic+c2F2aW5ncyBwcm90ZWN0aW9uIHNjaGVtZTwvc3Bhbj4sIHByb21pc2luZyB0byBjb3ZlciBzYXZlcnMnIGxvc3NlcyBpZiB0aGUgbGlyYSBmZWxsLlwiLFxuICAgICBoYXBwZW5lZDogXCJUaGUgbGlyYSBzdGVhZGllZCBmb3IgYSB3aGlsZSwgYnV0IHRoZSBwcm9taXNlIGJlY2FtZSB2ZXJ5IGV4cGVuc2l2ZS5cIixcbiAgICAgdHJpbGVtbWE6IFwiQW4gYXR0ZW1wdCB0byBoYXZlIGFsbCB0aHJlZSBnb2FscyBhdCBvbmNlLCB3aGljaCB0aGUgdHJpbGVtbWEgc2F5cyBjYW4ndCBsYXN0LlwiLFxuICAgICBsb29rOiB7cTogXCJMb29rIGF0IHRoZSByZWQgbGluZSBpbiB0aGUgYmFuZC4gQWZ0ZXIgdGhlIHNhdmluZ3Mgc2NoZW1lIHN0YXJ0ZWQsIGRpZCBwcmljZXMgc3RvcCByaXNpbmc/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJZZXMsIHByaWNlcyBzdG9wcGVkIHJpc2luZ1wiLCBcIk5vLCBwcmljZXMga2VwdCByaXNpbmdcIl0sIGFuc3dlcjogMSxcbiAgICAgICAgICAgIHJpZ2h0OiBcIlJpZ2h0LiBUaGUgcmVkIGxpbmUga2VlcHMgY2xpbWJpbmcgdGhyb3VnaCBlYXJseSAyMDIyLlwiLFxuICAgICAgICAgICAgd3Jvbmc6IFwiTG9vayBhZ2FpbjogdGhlIHJlZCBsaW5lIGtlZXBzIGNsaW1iaW5nIHRocm91Z2ggdGhlIGJhbmQuXCJ9fSxcbiAgICB7eWVhcjogXCIyMDIyXCIsIHRpdGxlOiBcIlRoZSBjb3N0XCIsIGZyb206IFwiMjAyMi0wMS0wMVwiLCB0bzogXCIyMDIyLTEyLTMxXCIsXG4gICAgIHdhbnRlZDogXCJUbyBrZWVwIGdyb3d0aCBnb2luZyB3aXRoIGxvdyByYXRlcy5cIixcbiAgICAgZGVjaWRlZDogXCJLZXB0IGN1dHRpbmcgcmF0ZXMsIGRvd24gdG8gOSUuXCIsXG4gICAgIGhhcHBlbmVkOiBcIlByaWNlcyByb3NlIG92ZXIgODAlIGluIGEgeWVhciwgc28gc2F2aW5ncyBhbmQgd2FnZXMgYm91Z2h0IG11Y2ggbGVzcy5cIixcbiAgICAgdHJpbGVtbWE6IFwiQSB3ZWFrZXIgbGlyYSBtYWRlIGltcG9ydHMgcHJpY2llciwgcHVzaGluZyBwcmljZXMgZXZlbiBoaWdoZXI6IHRoZSBjb3N0IG9mIGdpdmluZyB1cCBhIHN0YWJsZSBjdXJyZW5jeS5cIixcbiAgICAgbG9vazoge3E6IFwiQ29tcGFyZSB0aGUgYmx1ZSBsaW5lIChpbnRlcmVzdCByYXRlKSBhbmQgdGhlIHJlZCBsaW5lIChpbmZsYXRpb24pIGluIHRoZSBiYW5kLiBXaGljaCB3YXMgaGlnaGVyP1wiLFxuICAgICAgICAgICAgb3B0aW9uczogW1wiVGhlIGludGVyZXN0IHJhdGVcIiwgXCJJbmZsYXRpb25cIl0sIGFuc3dlcjogMSxcbiAgICAgICAgICAgIHJpZ2h0OiBcIlllcy4gUmF0ZXMgc3RheWVkIGJldHdlZW4gOSUgYW5kIDE0JSwgd2hpbGUgaW5mbGF0aW9uIGNsaW1iZWQgcGFzdCA4MCUuIFNhdmluZyBpbiBsaXJhIGxvc3QgbW9uZXkuXCIsXG4gICAgICAgICAgICB3cm9uZzogXCJMb29rIGFnYWluOiB0aGUgcmVkIGxpbmUgaXMgZmFyIGFib3ZlIHRoZSBibHVlIGxpbmUgdGhyb3VnaG91dCAyMDIyLlwifX0sXG4gICAge3llYXI6IFwiMjAyMyBvbndhcmRcIiwgdGl0bGU6IFwiQ2hhbmdpbmcgY291cnNlXCIsIGZyb206IFwiMjAyMy0wNS0wMVwiLCB0bzogXCIyMDI2LTExLTMwXCIsXG4gICAgIHdhbnRlZDogXCJUbyBicmluZyBwcmljZXMgdW5kZXIgY29udHJvbCBhbmQgcmVidWlsZCB0cnVzdCBpbiB0aGUgbGlyYS5cIixcbiAgICAgZGVjaWRlZDogXCJBIG5ldyBlY29ub21pYyB0ZWFtIHJhaXNlZCByYXRlcyBzaGFycGx5LCBldmVudHVhbGx5IHRvIDUwJS5cIixcbiAgICAgaGFwcGVuZWQ6IFwiVGhlIGxpcmEga2VwdCBmYWxsaW5nLCBidXQgbW9yZSBzbG93bHksIGFuZCBpbmZsYXRpb24gY2FtZSBkb3duLlwiLFxuICAgICB0cmlsZW1tYTogXCJUdXJrZXkgd2VudCBiYWNrIHRvIHVzaW5nIHJhdGVzIHRvIHByb3RlY3QgaXRzIGN1cnJlbmN5LiBJdCB3b3JrcywgYnV0IHNsb3dseS5cIixcbiAgICAgbG9vazoge3E6IFwiTG9vayBhdCB0aGUgZ3JlZW4gbGluZSBmcm9tIDIwMjQgb253YXJkLiBJcyB0aGUgbGlyYSdzIGxvc3MgZ3Jvd2luZywgc2hyaW5raW5nLCBvciBzdGF5aW5nIGhpZ2g/XCIsXG4gICAgICAgICAgICBvcHRpb25zOiBbXCJHcm93aW5nXCIsIFwiU2hyaW5raW5nLCB0aGVuIGxldmVsaW5nIG9mZlwiLCBcIlN0YXlpbmcgaGlnaFwiXSwgYW5zd2VyOiAxLFxuICAgICAgICAgICAgcmlnaHQ6IFwiWWVzLiBUaGUgZ3JlZW4gbGluZSBmYWxscyBkdXJpbmcgMjAyNCwgdGhlbiBsZXZlbHMgb2ZmIG11Y2ggbG93ZXIuIFRoZSBsaXJhIGlzIHN0aWxsIGxvc2luZyB2YWx1ZSwgYnV0IG1vcmUgc2xvd2x5LlwiLFxuICAgICAgICAgICAgd3Jvbmc6IFwiTG9vayBhZ2FpbjogZnJvbSAyMDI0LCB0aGUgZ3JlZW4gbGluZSBkcm9wcyBhbmQgdGhlbiBmbGF0dGVucyBvdXQgYXQgYSBsb3dlciBsZXZlbC5cIn19XG4gIF0ubWFwKHMgPT4gKHsuLi5zLCBmcm9tOiBuZXcgRGF0ZShzLmZyb20pLCB0bzogbmV3IERhdGUocy50byl9KSk7XG5cbiAgY29uc3Qgc3BlY3MgPSBbXG4gICAge2tleTogXCJwb2xpY3lfcmF0ZVwiLCBsYWJlbDogXCJQb2xpY3kgcmF0ZVwiLCB0aXRsZTogXCJQb2xpY3kgcmF0ZSAoJSlcIiwgY29sb3I6IFwiIzFmNGU3OVwiLCBjdXJ2ZTogXCJzdGVwLWFmdGVyXCIsIGZtdDogdiA9PiB2ICsgXCIlXCIsXG4gICAgIG5vdGU6IFwiVGhlIGludGVyZXN0IHJhdGUgc2V0IGJ5IFR1cmtleSdzIGNlbnRyYWwgYmFuazogaXRzIG1haW4gdG9vbCBmb3Igc3RlZXJpbmcgdGhlIGVjb25vbXkuXCJ9LFxuICAgIHtrZXk6IFwiaW5mbGF0aW9uXCIsIGxhYmVsOiBcIkluZmxhdGlvblwiLCB0aXRsZTogXCJJbmZsYXRpb24sIGFubnVhbCAoJSlcIiwgY29sb3I6IFwiI2MwMzkyYlwiLCBjdXJ2ZTogXCJsaW5lYXJcIiwgZm10OiB2ID0+IHYudG9GaXhlZCgxKSArIFwiJVwiLFxuICAgICBub3RlOiBcIkhvdyBmYXN0IHByaWNlcyBhcmUgcmlzaW5nLiBDb21wYXJlIGl0IHdpdGggdGhlIHBvbGljeSByYXRlOiB3aGVuIGluZmxhdGlvbiBpcyBoaWdoZXIsIHNhdmluZyBpbiBsaXJhIGxvc2VzIG1vbmV5LlwifSxcbiAgICB7a2V5OiBcImxpcmFfbG9zc1wiLCBsYWJlbDogXCJMaXJhJ3MgbG9zcyBpbiB2YWx1ZSwgcGFzdCB5ZWFyXCIsIHRpdGxlOiBcIkxpcmEncyBsb3NzIGluIHZhbHVlIGFnYWluc3QgdGhlIGRvbGxhciwgcGFzdCB5ZWFyICglKVwiLCBjb2xvcjogXCIjMmU4YjU3XCIsIGN1cnZlOiBcImxpbmVhclwiLCBmbXQ6IHYgPT4gdi50b0ZpeGVkKDEpICsgXCIlXCIsXG4gICAgIG5vdGU6IFwiSG93IG11Y2ggdmFsdWUgdGhlIGxpcmEgbG9zdCBhZ2FpbnN0IHRoZSBVUyBkb2xsYXIgb3ZlciB0aGUgcGFzdCB5ZWFyLiBIaWdoZXIgbWVhbnMgdGhlIGxpcmEgaXMgZmFsbGluZyBmYXN0ZXIuXCJ9XG4gIF07XG4gIGNvbnN0IG5zID0gXCJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Z1wiO1xuICBjb25zdCB3cmFwID0gaHRtbGA8ZGl2IHN0eWxlPVwicG9zaXRpb246IHJlbGF0aXZlO1wiPjwvZGl2PmA7XG4gIGNvbnN0IHRpcCA9IGh0bWxgPGRpdiBzdHlsZT1cInBvc2l0aW9uOiBhYnNvbHV0ZTsgZGlzcGxheTogbm9uZTsgcG9pbnRlci1ldmVudHM6IG5vbmU7IGJhY2tncm91bmQ6IHdoaXRlOyBib3JkZXI6IDFweCBzb2xpZCAjY2NjOyBib3JkZXItcmFkaXVzOiA2cHg7IHBhZGRpbmc6IDZweCAxMHB4OyBmb250OiAxM3B4IHNhbnMtc2VyaWY7IGJveC1zaGFkb3c6IDAgMnB4IDZweCByZ2JhKDAsMCwwLDAuMTUpOyB3aGl0ZS1zcGFjZTogbm93cmFwOyB6LWluZGV4OiAxMDtcIj48L2Rpdj5gO1xuXG4gIC8vIERyYXcgdGhlIHRocmVlIGNoYXJ0cywgZWFjaCB3aXRoIGEgc2hhZGVkIGJhbmQgKGZvciB0aGUgY3VycmVudCBzdGVwKSwgYSBob3ZlciBsaW5lIGFuZCBhIGRvdFxuICBjb25zdCBjaGFydHMgPSBzcGVjcy5tYXAocyA9PiB7XG4gICAgY29uc3Qgc3ZnID0gUGxvdC5wbG90KHtcbiAgICAgIHdpZHRoLCBoZWlnaHQ6IDE2MCwgbWFyZ2luTGVmdDogNTUsIG1hcmdpblRvcDogMjAsXG4gICAgICB4OiB7dHlwZTogXCJ1dGNcIiwgZG9tYWluOiBkMy5leHRlbnQoZGF0YSwgZCA9PiBkLmRhdGUpLCBsYWJlbDogbnVsbH0sXG4gICAgICB5OiB7bGFiZWw6IG51bGwsIGdyaWQ6IHRydWV9LFxuICAgICAgbWFya3M6IFtcbiAgICAgICAgUGxvdC5ydWxlWShbMF0pLFxuICAgICAgICBQbG90LmxpbmVZKGRhdGEsIHt4OiBcImRhdGVcIiwgeTogcy5rZXksIHN0cm9rZTogcy5jb2xvciwgc3Ryb2tlV2lkdGg6IDIsIGN1cnZlOiBzLmN1cnZlfSlcbiAgICAgIF1cbiAgICB9KTtcbiAgICBjb25zdCB4ID0gc3ZnLnNjYWxlKFwieFwiKSwgeSA9IHN2Zy5zY2FsZShcInlcIik7XG4gICAgY29uc3QgdG9wID0gTWF0aC5taW4oLi4ueS5yYW5nZSksIGJvdHRvbSA9IE1hdGgubWF4KC4uLnkucmFuZ2UpO1xuICAgIGNvbnN0IGJhbmQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50TlMobnMsIFwicmVjdFwiKTtcbiAgICBiYW5kLnNldEF0dHJpYnV0ZShcInlcIiwgdG9wKTtcbiAgICBiYW5kLnNldEF0dHJpYnV0ZShcImhlaWdodFwiLCBib3R0b20gLSB0b3ApO1xuICAgIGJhbmQuc2V0QXR0cmlidXRlKFwiZmlsbFwiLCBcIiNmMmM5NGNcIik7XG4gICAgYmFuZC5zZXRBdHRyaWJ1dGUoXCJmaWxsLW9wYWNpdHlcIiwgMC4yNSk7XG4gICAgc3ZnLmluc2VydEJlZm9yZShiYW5kLCBzdmcuZmlyc3RDaGlsZC5uZXh0U2libGluZyk7XG4gICAgY29uc3QgbGluZSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUyhucywgXCJsaW5lXCIpO1xuICAgIGxpbmUuc2V0QXR0cmlidXRlKFwic3Ryb2tlXCIsIFwiIzU1NVwiKTtcbiAgICBsaW5lLnNldEF0dHJpYnV0ZShcInN0cm9rZS1kYXNoYXJyYXlcIiwgXCIzLDNcIik7XG4gICAgbGluZS5zZXRBdHRyaWJ1dGUoXCJ5MVwiLCB0b3ApO1xuICAgIGxpbmUuc2V0QXR0cmlidXRlKFwieTJcIiwgYm90dG9tKTtcbiAgICBjb25zdCBkb3QgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50TlMobnMsIFwiY2lyY2xlXCIpO1xuICAgIGRvdC5zZXRBdHRyaWJ1dGUoXCJyXCIsIDQpO1xuICAgIGRvdC5zZXRBdHRyaWJ1dGUoXCJmaWxsXCIsIHMuY29sb3IpO1xuICAgIGxpbmUuc3R5bGUuZGlzcGxheSA9IGRvdC5zdHlsZS5kaXNwbGF5ID0gXCJub25lXCI7XG4gICAgc3ZnLmFwcGVuZChsaW5lLCBkb3QpO1xuICAgIHdyYXAuYXBwZW5kKGh0bWxgPGRpdiBzdHlsZT1cImZvbnQ6IDEzcHgvMS40IHNhbnMtc2VyaWY7IGNvbG9yOiAjNTU1OyBtYXJnaW46IDE0cHggMCAwIDA7XCI+PGIgc3R5bGU9XCJjb2xvcjogIzIyMjtcIj4ke3MudGl0bGV9PC9iPjxicj4ke3Mubm90ZX08L2Rpdj5gKTtcbiAgICB3cmFwLmFwcGVuZChzdmcpO1xuICAgIHJldHVybiB7cywgc3ZnLCB4LCB5LCBiYW5kLCBsaW5lLCBkb3R9O1xuICB9KTtcbiAgd3JhcC5hcHBlbmQodGlwKTtcblxuICAvLyBIb3Zlcjogc2hvdyBhbGwgdGhyZWUgdmFsdWVzIGZvciB0aGUgbmVhcmVzdCBtb250aFxuICBjb25zdCBiaXNlY3QgPSBkMy5iaXNlY3RvcihkID0+IGQuZGF0ZSkuY2VudGVyO1xuICBmdW5jdGlvbiBzaG93KGV2ZW50LCBzdmcpIHtcbiAgICBjb25zdCByZWN0ID0gc3ZnLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO1xuICAgIGNvbnN0IHB4ID0gKGV2ZW50LmNsaWVudFggLSByZWN0LmxlZnQpICogKHN2Zy52aWV3Qm94LmJhc2VWYWwud2lkdGggLyByZWN0LndpZHRoKTtcbiAgICBjb25zdCBkID0gZGF0YVtiaXNlY3QoZGF0YSwgY2hhcnRzWzBdLnguaW52ZXJ0KHB4KSldO1xuICAgIGNvbnN0IGN4ID0gY2hhcnRzWzBdLnguYXBwbHkoZC5kYXRlKTtcbiAgICBmb3IgKGNvbnN0IGMgb2YgY2hhcnRzKSB7XG4gICAgICBjLmxpbmUuc2V0QXR0cmlidXRlKFwieDFcIiwgY3gpO1xuICAgICAgYy5saW5lLnNldEF0dHJpYnV0ZShcIngyXCIsIGN4KTtcbiAgICAgIGMuZG90LnNldEF0dHJpYnV0ZShcImN4XCIsIGN4KTtcbiAgICAgIGMuZG90LnNldEF0dHJpYnV0ZShcImN5XCIsIGMueS5hcHBseShkW2Mucy5rZXldKSk7XG4gICAgICBjLmxpbmUuc3R5bGUuZGlzcGxheSA9IGMuZG90LnN0eWxlLmRpc3BsYXkgPSBudWxsO1xuICAgIH1cbiAgICB0aXAuaW5uZXJIVE1MID0gYDxiPiR7ZDMudXRjRm9ybWF0KFwiJUIgJVlcIikoZC5kYXRlKX08L2I+PGJyPmAgK1xuICAgICAgY2hhcnRzLm1hcChjID0+IGA8c3BhbiBzdHlsZT1cImNvbG9yOiR7Yy5zLmNvbG9yfVwiPuKXjzwvc3Bhbj4gJHtjLnMubGFiZWx9OiA8Yj4ke2Mucy5mbXQoZFtjLnMua2V5XSl9PC9iPmApLmpvaW4oXCI8YnI+XCIpO1xuICAgIGNvbnN0IHcgPSB3cmFwLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO1xuICAgIGNvbnN0IGxlZnQgPSBldmVudC5jbGllbnRYIC0gdy5sZWZ0O1xuICAgIHRpcC5zdHlsZS5kaXNwbGF5ID0gXCJibG9ja1wiO1xuICAgIHRpcC5zdHlsZS5sZWZ0ID0gKGxlZnQgPiB3LndpZHRoIC8gMiA/IGxlZnQgLSB0aXAub2Zmc2V0V2lkdGggLSAxMiA6IGxlZnQgKyAxMikgKyBcInB4XCI7XG4gICAgdGlwLnN0eWxlLnRvcCA9IChldmVudC5jbGllbnRZIC0gdy50b3AgKyAxMikgKyBcInB4XCI7XG4gIH1cbiAgZnVuY3Rpb24gaGlkZSgpIHtcbiAgICBmb3IgKGNvbnN0IGMgb2YgY2hhcnRzKSBjLmxpbmUuc3R5bGUuZGlzcGxheSA9IGMuZG90LnN0eWxlLmRpc3BsYXkgPSBcIm5vbmVcIjtcbiAgICB0aXAuc3R5bGUuZGlzcGxheSA9IFwibm9uZVwiO1xuICB9XG4gIGZvciAoY29uc3QgYyBvZiBjaGFydHMpIHtcbiAgICBjLnN2Zy5hZGRFdmVudExpc3RlbmVyKFwicG9pbnRlcm1vdmVcIiwgZSA9PiBzaG93KGUsIGMuc3ZnKSk7XG4gICAgYy5zdmcuYWRkRXZlbnRMaXN0ZW5lcihcInBvaW50ZXJsZWF2ZVwiLCBoaWRlKTtcbiAgfVxuXG4gIC8vIFRoZSBzdG9yeSBjYXJkIHdpdGggQmFjayAvIE5leHRcbiAgY29uc3QgY2FyZCA9IGh0bWxgPGRpdiBzdHlsZT1cIm1hcmdpbi10b3A6IDEycHg7IHBhZGRpbmc6IDE0cHggMTZweDsgYm9yZGVyLWxlZnQ6IDRweCBzb2xpZCAjZjJjOTRjOyBiYWNrZ3JvdW5kOiAjZmJmYWY1OyBib3JkZXItcmFkaXVzOiA0cHg7IGZvbnQ6IDE1cHgvMS41IHNhbnMtc2VyaWY7XCI+PC9kaXY+YDtcbiAgY29uc3QgbmF2ID0gaHRtbGA8ZGl2IHN0eWxlPVwiZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBtYXJnaW4tdG9wOiAxMHB4OyBmb250OiAxNHB4IHNhbnMtc2VyaWY7XCI+PC9kaXY+YDtcbiAgY29uc3QgYnRuU3R5bGUgPSBcImZvbnQ6IDE0cHggc2Fucy1zZXJpZjsgcGFkZGluZzogNnB4IDE0cHg7IGJvcmRlcjogMXB4IHNvbGlkICMzMzM7IGJvcmRlci1yYWRpdXM6IDE2cHg7IGJhY2tncm91bmQ6IHdoaXRlOyBjb2xvcjogIzIyMjsgY3Vyc29yOiBwb2ludGVyO1wiO1xuICBjb25zdCBiYWNrID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImJ1dHRvblwiKTsgYmFjay50ZXh0Q29udGVudCA9IFwi4oaQIEJhY2tcIjsgYmFjay5zdHlsZS5jc3NUZXh0ID0gYnRuU3R5bGU7XG4gIGNvbnN0IG5leHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiYnV0dG9uXCIpOyBuZXh0LnRleHRDb250ZW50ID0gXCJOZXh0IOKGklwiOyBuZXh0LnN0eWxlLmNzc1RleHQgPSBidG5TdHlsZTtcbiAgY29uc3QgY291bnRlciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJzcGFuXCIpOyBjb3VudGVyLnN0eWxlLmNvbG9yID0gXCIjNjY2XCI7XG4gIG5hdi5hcHBlbmQoYmFjaywgY291bnRlciwgbmV4dCk7XG5cbiAgbGV0IGkgPSAwO1xuICBmdW5jdGlvbiByZW5kZXIoKSB7XG4gICAgY29uc3QgcyA9IHN0ZXBzW2ldO1xuICAgIGZvciAoY29uc3QgYyBvZiBjaGFydHMpIHtcbiAgICAgIGNvbnN0IHgwID0gYy54LmFwcGx5KHMuZnJvbSksIHgxID0gYy54LmFwcGx5KHMudG8pO1xuICAgICAgYy5iYW5kLnNldEF0dHJpYnV0ZShcInhcIiwgeDApO1xuICAgICAgYy5iYW5kLnNldEF0dHJpYnV0ZShcIndpZHRoXCIsIE1hdGgubWF4KDIsIHgxIC0geDApKTtcbiAgICB9XG4gICAgY2FyZC5pbm5lckhUTUwgPVxuICAgICAgYDxkaXYgc3R5bGU9XCJjb2xvcjojOGE2ZDAwOyBmb250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOyBsZXR0ZXItc3BhY2luZzogMC4wNGVtO1wiPiR7cy55ZWFyfTwvZGl2PmAgK1xuICAgICAgYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDE4cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBtYXJnaW4tYm90dG9tOiA4cHg7XCI+JHtzLnRpdGxlfTwvZGl2PmAgK1xuICAgICAgYDxkaXY+PGI+V2hhdCBUdXJrZXkgd2FudGVkOjwvYj4gJHtzLndhbnRlZH08L2Rpdj5gICtcbiAgICAgIGA8ZGl2PjxiPldoYXQgaXQgZGVjaWRlZDo8L2I+ICR7cy5kZWNpZGVkfTwvZGl2PmAgK1xuICAgICAgYDxkaXYgc3R5bGU9XCJtYXJnaW4tdG9wOiAxMHB4OyBwYWRkaW5nOiAxMHB4IDEycHg7IGJhY2tncm91bmQ6IHdoaXRlOyBib3JkZXI6IDFweCBzb2xpZCAjZTVlMGNjOyBib3JkZXItcmFkaXVzOiA2cHg7XCI+PGI+TG9vayBhdCB0aGUgY2hhcnRzOjwvYj4gJHtzLmxvb2sucX08L2Rpdj5gO1xuXG4gICAgLy8gQW5zd2VyIGJ1dHRvbnM6IHBpY2tpbmcgb25lIHNob3dzIGZlZWRiYWNrLCB0aGVuIHRoZSByZXN0IG9mIHRoZSBzdGVwXG4gICAgY29uc3Qgb3B0cyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG4gICAgb3B0cy5zdHlsZS5jc3NUZXh0ID0gXCJkaXNwbGF5OiBmbGV4OyBmbGV4LXdyYXA6IHdyYXA7IGdhcDogOHB4OyBtYXJnaW4tdG9wOiA4cHg7XCI7XG4gICAgY29uc3QgcmV2ZWFsID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImRpdlwiKTtcbiAgICBzLmxvb2sub3B0aW9ucy5mb3JFYWNoKChsYWJlbCwgaykgPT4ge1xuICAgICAgY29uc3QgYiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJidXR0b25cIik7XG4gICAgICBiLnRleHRDb250ZW50ID0gbGFiZWw7XG4gICAgICBiLnN0eWxlLmNzc1RleHQgPSBidG5TdHlsZTtcbiAgICAgIGIub25jbGljayA9ICgpID0+IHtcbiAgICAgICAgY29uc3QgcmlnaHQgPSBrID09PSBzLmxvb2suYW5zd2VyO1xuICAgICAgICBiLnN0eWxlLmJhY2tncm91bmQgPSByaWdodCA/IFwiIzJlN2QzMlwiIDogXCIjYzAzOTJiXCI7XG4gICAgICAgIGIuc3R5bGUuY29sb3IgPSBcIndoaXRlXCI7XG4gICAgICAgIGlmIChyaWdodCkge1xuICAgICAgICAgIC8vIENvcnJlY3Q6IGxvY2sgdGhlIGJ1dHRvbnMgYW5kIHNob3cgdGhlIHJlc3Qgb2YgdGhlIHN0ZXBcbiAgICAgICAgICBmb3IgKGNvbnN0IG90aGVyIG9mIG9wdHMuY2hpbGRyZW4pIHsgb3RoZXIuZGlzYWJsZWQgPSB0cnVlOyBvdGhlci5zdHlsZS5jdXJzb3IgPSBcImRlZmF1bHRcIjsgaWYgKG90aGVyICE9PSBiKSBvdGhlci5zdHlsZS5vcGFjaXR5ID0gMC41OyB9XG4gICAgICAgICAgcmV2ZWFsLmlubmVySFRNTCA9XG4gICAgICAgICAgICBgPGRpdiBzdHlsZT1cIm1hcmdpbi10b3A6IDEwcHg7IGNvbG9yOiAjMmU3ZDMyO1wiPiR7cy5sb29rLnJpZ2h0fTwvZGl2PmAgK1xuICAgICAgICAgICAgYDxkaXYgc3R5bGU9XCJtYXJnaW4tdG9wOiAxMHB4O1wiPjxiPldoYXQgaGFwcGVuZWQ6PC9iPiAke3MuaGFwcGVuZWR9PC9kaXY+YCArXG4gICAgICAgICAgICBgPGRpdiBzdHlsZT1cIm1hcmdpbi10b3A6IDhweDsgcGFkZGluZy10b3A6IDhweDsgYm9yZGVyLXRvcDogMXB4IHNvbGlkICNlNWUwY2M7XCI+PGI+V2hhdCB0aGUgdHJpbGVtbWEgc2F5czo8L2I+ICR7cy50cmlsZW1tYX08L2Rpdj5gO1xuICAgICAgICB9IGVsc2Uge1xuICAgICAgICAgIC8vIFdyb25nOiBzaG93IGEgaGludCwgcnVsZSBvdXQgdGhpcyBvcHRpb24sIGFuZCBsZXQgdGhlIHJlYWRlciB0cnkgYWdhaW5cbiAgICAgICAgICBiLmRpc2FibGVkID0gdHJ1ZTsgYi5zdHlsZS5jdXJzb3IgPSBcImRlZmF1bHRcIjsgYi5zdHlsZS5vcGFjaXR5ID0gMC42O1xuICAgICAgICAgIHJldmVhbC5pbm5lckhUTUwgPSBgPGRpdiBzdHlsZT1cIm1hcmdpbi10b3A6IDEwcHg7IGNvbG9yOiAjYTMzO1wiPiR7cy5sb29rLndyb25nfSBUcnkgYW5vdGhlciBhbnN3ZXIuPC9kaXY+YDtcbiAgICAgICAgfVxuICAgICAgfTtcbiAgICAgIG9wdHMuYXBwZW5kKGIpO1xuICAgIH0pO1xuICAgIGNhcmQuYXBwZW5kKG9wdHMsIHJldmVhbCk7XG4gICAgY291bnRlci50ZXh0Q29udGVudCA9IGBTdGVwICR7aSArIDF9IG9mICR7c3RlcHMubGVuZ3RofWA7XG4gICAgYmFjay5kaXNhYmxlZCA9IGkgPT09IDA7IGJhY2suc3R5bGUub3BhY2l0eSA9IGkgPT09IDAgPyAwLjM1IDogMTtcbiAgICBuZXh0LmRpc2FibGVkID0gaSA9PT0gc3RlcHMubGVuZ3RoIC0gMTsgbmV4dC5zdHlsZS5vcGFjaXR5ID0gaSA9PT0gc3RlcHMubGVuZ3RoIC0gMSA/IDAuMzUgOiAxO1xuICB9XG4gIGJhY2sub25jbGljayA9ICgpID0+IHsgaWYgKGkgPiAwKSB7IGktLTsgcmVuZGVyKCk7IH0gfTtcbiAgbmV4dC5vbmNsaWNrID0gKCkgPT4geyBpZiAoaSA8IHN0ZXBzLmxlbmd0aCAtIDEpIHsgaSsrOyByZW5kZXIoKTsgfSB9O1xuICByZW5kZXIoKTtcblxuICByZXR1cm4gaHRtbGA8ZGl2PiR7d3JhcH0ke25hdn0ke2NhcmR9PC9kaXY+YDtcbn1cbiJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
